@@ -1,0 +1,9 @@
+PWOS_系统自动安装器.py
+  size: 2955653
+  md5: 93869051a4d2d910dacb2f390ab776b2
+  sha256: bb1a56cd46ee26ba5d34ee75141c541cfeea4c8b98c9a14bc685a8cceb7bb6f4
+PWOS_系统自动安装器.msi
+  size: 9723904
+  md5: 0e06fa56ce832250196fa73b882676fa
+  sha256: 9cb824e25571a6ca06a4d1536197b216eb3c8c8354ea11ee16dad0f4908b4802
+

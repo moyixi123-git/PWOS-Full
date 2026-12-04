@@ -1,0 +1,34 @@
+PWOS 系统自动安装器 使用说明（双语 / MSI 版）
+================================================
+
+交付文件:
+  PWOS_系统自动安装器.msi   推荐：Windows 双击安装（标准 MSI）
+  PWOS_系统自动安装器.py    通用备用：Win/macOS/Linux，需 Python 3.8+
+  校验值见 PWOS_系统自动安装器_校验.txt
+
+一、安装器双语向导
+1. 打开后先问：请选择语言 / Choose language（1 中文，2 English）。
+2. 之后的安全协议、系统列表、STD 询问、准备、路径、MD5 对照、最终菜单
+   全部使用所选语言。
+3. 选英文时，系统安装完成并校验通过后，会再问：
+   “Do you want to set the installed system's language to English as well?”
+   选是则写入该系统的语言配置（4/5/5i/6/6i/T 写 i18n_config.json，
+   E/F 写 lang.json），下次启动系统即为英文。
+4. 安装流程仍为：协议 → 选系统 → STD → 两次准备 → 路径 → 安装
+   → MD5 自动/人工对照 → 退出 / 运行 / 安装其他系统。
+
+二、MSI 怎么用
+1. 双击 PWOS_系统自动安装器.msi 完成安装（无需选择系统）。
+2. 桌面和开始菜单出现 “PWOS Installer” 快捷方式。
+3. 双击快捷方式进入上述完整向导。
+MSI 只负责部署安装器本体；系统选择/STD/哈希校验仍由安装器完成。
+安装位置：%LocalAppData%\PWOSInstaller\PWOS_Installer.exe
+静默安装：msiexec /i "PWOS_系统自动安装器.msi" /qn
+卸载：设置 → 应用 → PWOS Installer，或
+      msiexec /x {9C3D6E1A-7B2F-4A4E-9E2A-3F6B1C8D5A41} /qn
+
+三、注意
+- MSI 未签名，SmartScreen/杀软可能提示；请先核对校验值。
+- “运行系统”需要本机有 Python 3；MSI/EXE 安装本身不需要 Python。
+- PWOST 未附带 STD，列表显示“无 STD”，源码对 std_lib 为可选引用。
+- 哈希只能证明与打包时一致，不能证明来源可信。
