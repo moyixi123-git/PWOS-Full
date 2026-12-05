@@ -39,9 +39,9 @@
 | **PWOSE** | 嵌入式演示 | — | 1,777 行 | WiFi/传感器/远程控制 |
 | **PWOSF** | 嵌入式正式版 | — | 3,323 行 | 存储管理、完整性检查、备份恢复 |
 | **PWOST** | 工具与协作 | 四层加密 | 53,396 行 | 内网通讯、通话、性能监控 |
-| **PWOSA** ⚠️ | 新架构·全平台 | 七层（四层为其兼容子类） | 81,511 行 | 6i+T 融合、AI 驱动、114 个类（测试中） |
+| **PWOSA** ✅ | 新架构·全平台 | 七层（四层为其兼容子类） | 81,511 行 | 6i+T 融合、AI 驱动、114 个类（正式版） |
 
-> ⚠️ **PWOSA（A 系统）目前尚未通过完整测试**，为先行公开的技术预览版，仅供学习研究，请勿用于生产环境。
+> ✅ **PWOSA（A 系统）已通过完整测试，正式发布**。全套配套文件（使用教程、STD 标准库、多语言包）已补齐，与其他系统一视同仁。
 
 ---
 
@@ -62,7 +62,7 @@
  ↓
 6代 → 6i  七层加密+内存保护 ★ · 扩展中心
  ↓
-A 系统  新架构 · 全平台 · 6i+T 融合 · AI 驱动 ★★（测试中）
+A 系统  新架构 · 全平台 · 6i+T 融合 · AI 驱动 ★★（正式发布）
 ```
 
 三条平行血脉：
@@ -96,7 +96,7 @@ PWOS-Full/
     ├── PWOSE/  { PWOSE.py, 使用教程.txt }
     ├── PWOSF/  { PWOSF.py, 使用教程.txt }
     ├── PWOST/  { PWOST.py, i18n_extra.*, 使用教程.txt }
-    └── PWOSA/  { PWOSA.py, std_lib.py }  ⚠️ 测试中
+    └── PWOSA/  { PWOSA.py, std_lib.py, i18n_extra.*, 使用教程.txt }  ✅ 正式版
 ```
 
 每个系统文件夹内：
@@ -145,8 +145,8 @@ PWOS-Full/
 #### PWOST
 工具与协作专业版。基于第 4 代改造——第 4 代的 31 个核心类 100% 继承，另加 105 个独有类。核心特色：内网通讯（局域网广播发现、最多 5 台设备聊天/通话）、性能监控（CPU/内存/进程）、专业脚本引擎、自建工具库（BloomFilter、AsyncExecutor、EventBus、GPIO 等）。网络安全提醒：内网通讯会广播发现同网段设备，切勿在公司/公共网络随意开启。
 
-#### PWOSA（A 系统）⚠️ 测试中
-全新架构的新纪元作品，6i 与 T 的融合。主程序 8 万行、114 个类，AI 相关命中 6,700 余处——AI 不再是某个功能，而是整个系统的底座。加密上把 `QuadLayerEncryption`（四层）做成 `SevenLayerEncryption`（七层）的子类，一套代码两种强度、向下兼容。全平台设计（Windows/Linux + 云 + 跨平台），标准库 `std_lib.py` 独立模块化。**目前尚未通过完整测试，为先行公开的技术预览版，仅供学习研究。**
+#### PWOSA（A 系统）✅ 正式版
+全新架构的新纪元作品，6i 与 T 的融合。主程序 8 万行、114 个类，AI 相关命中 6,700 余处——AI 不再是某个功能，而是整个系统的底座。加密上把 `QuadLayerEncryption`（四层）做成 `SevenLayerEncryption`（七层）的子类，一套代码两种强度、向下兼容。全平台设计（Windows/Linux + 云 + 跨平台），标准库 `std_lib.py` 独立模块化。**已通过完整测试，正式发布**，配套文件与其他系统一视同仁：使用教程、STD 标准库、多语言包（简中/繁中/英/日/韩）齐全。详见本目录的《使用教程.txt》。
 
 ---
 
@@ -203,9 +203,9 @@ python3 PWOS6i/PWOS6i.py
 | **PWOSE** | Embedded demo | — | 1,777 | WiFi / sensors / remote control |
 | **PWOSF** | Embedded production | — | 3,323 | Storage management, integrity check, backup & restore |
 | **PWOST** | Tools & collaboration | Four-layer | 53,396 | LAN messaging, calls, performance monitoring |
-| **PWOSA** ⚠️ | New architecture · All-platform | Seven-layer (four-layer as subclass) | 81,511 | 6i+T fusion, AI-driven, 114 classes (under testing) |
+| **PWOSA** ✅ | New architecture · All-platform | Seven-layer (four-layer as subclass) | 81,511 | 6i+T fusion, AI-driven, 114 classes (official release) |
 
-> ⚠️ **PWOSA (A System) has NOT passed full testing yet.** It is a publicly released technical preview for study and research only — do not use it in production.
+> ✅ **PWOSA (A System) has passed full testing and is now officially released.** Its complete companion files (user guide, STD library, multi-language pack) are included — treated equally with every other system.
 
 ---
 
@@ -226,7 +226,7 @@ Gen 5   Native crypto backend · sandbox · secure boot
   ↓
 Gen 6 → 6i   Seven-layer encryption + memory protection ★ · extension center
   ↓
-A System     New architecture · All-platform · 6i+T fusion · AI-driven ★★ (under testing)
+A System     New architecture · All-platform · 6i+T fusion · AI-driven ★★ (officially released)
 ```
 
 Three parallel bloodlines:
@@ -260,7 +260,7 @@ PWOS-Full/
     ├── PWOSE/  { PWOSE.py, 使用教程.txt }
     ├── PWOSF/  { PWOSF.py, 使用教程.txt }
     ├── PWOST/  { PWOST.py, i18n_extra.*, 使用教程.txt }
-    └── PWOSA/  { PWOSA.py, std_lib.py }  ⚠️ under testing
+    └── PWOSA/  { PWOSA.py, std_lib.py, i18n_extra.*, 使用教程.txt }  ✅ official
 ```
 
 Inside each system folder:
@@ -309,8 +309,8 @@ Embedded v1.0 production release. A rewrite of E — all classes prefixed with `
 #### PWOST
 Tools & collaboration professional edition. Rebuilt from Gen 4 — 100% of Gen 4's 31 core classes inherited, plus 105 unique classes. Core features: LAN messaging (broadcast discovery, chat / calls with up to 5 devices), performance monitoring (CPU / memory / processes), professional script engine, self-built tool library (BloomFilter, AsyncExecutor, EventBus, GPIO, etc.). Security note: LAN messaging broadcasts to discover devices on the same subnet — do not enable it casually on corporate or public networks.
 
-#### PWOSA (A System) ⚠️ Under testing
-A new-era work with a brand-new architecture — the fusion of 6i and T. Main program of 80,000 lines and 114 classes, with over 6,700 AI-related hits — AI is no longer a single feature but the very foundation of the system. On encryption, `QuadLayerEncryption` (four-layer) is made a subclass of `SevenLayerEncryption` (seven-layer): one codebase, two strengths, fully backward-compatible. All-platform design (Windows / Linux + cloud + cross-platform), with the standard library `std_lib.py` split out into a modular component. **Not yet fully tested — a publicly released technical preview for study and research only.**
+#### PWOSA (A System) ✅ Official release
+A new-era work with a brand-new architecture — the fusion of 6i and T. Main program of 80,000 lines and 114 classes, with over 6,700 AI-related hits — AI is no longer a single feature but the very foundation of the system. On encryption, `QuadLayerEncryption` (four-layer) is made a subclass of `SevenLayerEncryption` (seven-layer): one codebase, two strengths, fully backward-compatible. All-platform design (Windows / Linux + cloud + cross-platform), with the standard library `std_lib.py` split out into a modular component. **Fully tested and officially released**, with companion files treated equally with every other system: user guide, STD library, and multi-language pack (Simplified Chinese / Traditional Chinese / English / Japanese / Korean). See 《使用教程.txt》 in this directory for details.
 
 ---
 
