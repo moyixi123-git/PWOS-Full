@@ -177,6 +177,25 @@ python3 PWOS6i/PWOS6i.py
 
 本项目为个人学习/教学性质的模拟系统，非真实操作系统。涉及网络、加密、权限等功能仅供学习研究，请在隔离/可信环境中使用。
 
+
+<a id="sponsor"></a>
+
+### 七、支持项目
+
+如果 PWOS 全家桶对你的学习或研究有帮助，欢迎通过**支付宝**打赏支持开发。你的每一份支持，都是我持续维护与改进的动力。
+
+<div align="center">
+
+| 支付宝收款码 |
+|:---:|
+| <img src="assets/alipay-qrcode.png" alt="支付宝收款码" width="220"> |
+
+</div>
+
+> 打赏完全自愿，与任何软件功能无关。PWOS 全家桶、融合安装器及全部源码**永久免费开源**。
+
+---
+
 ---
 ---
 
@@ -340,3 +359,20 @@ python3 PWOS6i/PWOS6i.py
 ### 6. Disclaimer
 
 This project is a personal learning / teaching simulator, not a real operating system. Features involving networking, encryption and permissions are for study and research only — please use them in an isolated / trusted environment.
+
+<a id="sponsor-en"></a>
+
+### 7. Support this Project
+
+If the PWOS full collection has helped your learning or research, feel free to support development via **Alipay**. Every bit of support keeps me maintaining and improving the project.
+
+<div align="center">
+
+| Alipay QR Code |
+|:---:|
+| <img src="assets/alipay-qrcode.png" alt="Alipay QR code" width="220"> |
+
+</div>
+
+> Donation is entirely voluntary and unrelated to any software feature. The whole PWOS collection, the hybrid installer and all source code are **free and open source forever**.
+
