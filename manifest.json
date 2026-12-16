@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "repo": "moyixi123-git/PWOS-Full",
+  "branch": "main",
+  "generated": "2026-12-16T08:54:05Z",
+  "note": "PWOS 在线更新校验清单：files 中的 key 对应仓库 systems/ 下的相对路径，sha256 为内容校验。",
+  "files": {
+    "PWOS3/使用教程.txt": {
+      "size": 7423,
+      "md5": "7eed17aeaf939c25b270a6d87c30533d",
+      "sha256": "7f2b0f4c71f70f444a707b6382aed804667243f372a19c1001460bfa644c7178"
+    },
+    "PWOS3/PWOS3.py": {
+      "size": 812401,
+      "md5": "413338b76b4ae020254106041aa0a4c1",
+      "sha256": "97400cf168e72a4fb08b197f8b23d3f4b0af2bdfdfda8eded047e897ec416ab3"
+    },
+    "PWOS3/std_lib.py": {
+      "size": 146540,
+      "md5": "75f10bd51b4135de3c992f8a3172f309",
+      "sha256": "50bee2f6a259ace0bb78319cba47995e9fb79b68d04216ae4d310adc3c4c1592"
+    },
+    "PWOS2/使用教程.txt": {
+      "size": 7211,
+      "md5": "8b6a867199a4a07fb454ffa0c4955689",
+      "sha256": "bc94b00405d01504a1f01cdc8cd063573a8ccd7be1eb60a2ef7a8d52f478c521"
+    },
+    "PWOS2/PWOS2.py": {
+      "size": 742321,
+      "md5": "6e7fc701503c0298f4b12158df6cc6d6",
+      "sha256": "f21475006f3520f754c36a96103e3f76f26686a327558de258d10cc3a1135b11"
+    },
+    "PWOSE/使用教程.txt": {
+      "size": 6657,
+      "md5": "f0ab5cf57b107e11bf91e279499772af",
+      "sha256": "45d3b26831a54094a51a5e64b77a32505cd5bd49aed2ac1863fd31579cd1de4e"
+    },
+    "PWOSE/PWOSE.py": {
+      "size": 61598,
+      "md5": "e88b3df8d186ca7b64507a4ab2586bf8",
+      "sha256": "dd6819743eb5e0f65c30d3274aabec08e26ae346928046736b019e7e6081aa17"
+    },
+    "PWOS5i/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOS5i/使用教程.txt": {
+      "size": 7394,
+      "md5": "628f453238c6b437e8415a6924ed77cc",
+      "sha256": "0b050bcdac8f4387744f0565e0732c4106cc89417976e778e6956c566d95110d"
+    },
+    "PWOS5i/PWOS5i.py": {
+      "size": 2208124,
+      "md5": "eaf00950dc2df0c9ee3adbc98b7ea4fe",
+      "sha256": "0bf12acb2867fefef79df20c23e8bb53d98d7c70e96b8b6e79188e44080776fa"
+    },
+    "PWOS5i/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOS5i/std_lib.py": {
+      "size": 148644,
+      "md5": "3a78269f0b231010efbaac2e71694922",
+      "sha256": "8d2250d65a906642819b18c5bc78743fece5acf155ad8149738172e1462d5828"
+    },
+    "PWOS4/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOS4/使用教程.txt": {
+      "size": 7411,
+      "md5": "e6e8946b0871b90f58da5463953b55bb",
+      "sha256": "0280973565617fc66638b05bda70b8e2279d936b740147c9e053c9b9f91b9378"
+    },
+    "PWOS4/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOS4/PWOS4.py": {
+      "size": 1835518,
+      "md5": "60cbc7170381d13a7b4f448a8fe9f7d2",
+      "sha256": "dd8dec528c39bf74bc938da3aa11aad09e8e9cbcb55be567f279e292dca91b9a"
+    },
+    "PWOS4/std_lib.py": {
+      "size": 148641,
+      "md5": "bdf454a471732de62a2a3d2cdcbcb8cd",
+      "sha256": "02a551b9308327abe4fddc14ba557b9ea2accd694653b517ea4140df4d8b044d"
+    },
+    "PWOS6/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOS6/使用教程.txt": {
+      "size": 7415,
+      "md5": "83e3c71307e2ecdab16b8f3d0d358d83",
+      "sha256": "45722789210872ebbd09064b807668def99a460a026474f7d74272bca49957d9"
+    },
+    "PWOS6/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOS6/PWOS6.py": {
+      "size": 3500146,
+      "md5": "55bf93faef153b90c125d1d85c4afc7f",
+      "sha256": "69a6e81b77edcf8ade78f752a7f437c8e89c4938fe0a12fbcfacdd223441f65c"
+    },
+    "PWOS6/std_lib.py": {
+      "size": 150715,
+      "md5": "100e851492a1ec7cba346fd80438f9aa",
+      "sha256": "28a6d213ce00a3fe8863fd49dbc098b2626c2933cbd1f42bbaaf50fb7c45c2e3"
+    },
+    "PWOSA/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOSA/使用教程.txt": {
+      "size": 12353,
+      "md5": "7685c641057ad330b6398a09210d0df7",
+      "sha256": "74647e517408f0f04d0bc411a73f3828cd279d835889fd096912256c07c7e733"
+    },
+    "PWOSA/PWOSA.py": {
+      "size": 3840744,
+      "md5": "41d608527af551ddae3bf06c91e05170",
+      "sha256": "ab4c5bb2a2c8b89f1bd8ddc61333e70b34aea8c401ea52f5eea43be014f88d59"
+    },
+    "PWOSA/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOSA/std_lib.py": {
+      "size": 150715,
+      "md5": "ce77de8557244c2b059085a340164191",
+      "sha256": "e5526df3532a495694c8c55f3b90afd11481c7ca38ae1582e84ba459e1603457"
+    },
+    "PWOS5/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOS5/使用教程.txt": {
+      "size": 7406,
+      "md5": "9189842d178ec7af0cc3d343bedac347",
+      "sha256": "e4449d469021d90841bf112ff30df60936349cd692eb5baae1bcadfd58e36194"
+    },
+    "PWOS5/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOS5/std_lib.py": {
+      "size": 148641,
+      "md5": "c49fd8d8a01dc2fcbffbd257046986fb",
+      "sha256": "a51351b172855107f64b38a892c75e862154ea61bb6faa440c45afbf28591282"
+    },
+    "PWOS5/PWOS5.py": {
+      "size": 2185956,
+      "md5": "ca93b8c928ac4e38cd0649d491498238",
+      "sha256": "5db52340f7281cc390cfa2e8f850403147393314238d3ed0b3b5e6f4708ce1c8"
+    },
+    "PWOS1/使用教程.txt": {
+      "size": 6866,
+      "md5": "b3af39cab4dde32563f023670b5dbacb",
+      "sha256": "10e118e8075f0607e319c0509978cc4ee87bb81a6578395d8f18b560dc8d1c2a"
+    },
+    "PWOS1/PWOS1.py": {
+      "size": 113211,
+      "md5": "6d6a020ae91a436f079035294427fd3f",
+      "sha256": "e0e89f90d73a07405adddd135887b47b0c68a02ad310927a40c86b9d3cd72791"
+    },
+    "PWOST/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOST/使用教程.txt": {
+      "size": 7913,
+      "md5": "199279a47b0b0ef94e55d21c1575671b",
+      "sha256": "ab98efca477e8c9dd11c5ea30a6f016ad2676300a7730488c8e44f153aaa5297"
+    },
+    "PWOST/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOST/PWOST.py": {
+      "size": 2261862,
+      "md5": "c3ea2d19bdc2a53de6db0766f90c3882",
+      "sha256": "053d58a8665ac7e3dbfb16e3c9bf4eb17725fec7c504627a6da2d33bfb764e91"
+    },
+    "PWOSF/使用教程.txt": {
+      "size": 6602,
+      "md5": "945b6f67063e7f6e1460696d27143ab4",
+      "sha256": "b3195ced37a773fcd535375d43174d2dae371d401c0d89d83d79cc07c9646fd9"
+    },
+    "PWOSF/PWOSF.py": {
+      "size": 114856,
+      "md5": "8ad1f0e467ba656d74d10e7e6ef4680c",
+      "sha256": "afc11a3acdba45c94744c861170fc192b80740d5c51a77fc7f06005e13a17330"
+    },
+    "PWOS6i/i18n_extra.py": {
+      "size": 4801,
+      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
+      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+    },
+    "PWOS6i/PWOS6i.py": {
+      "size": 3797179,
+      "md5": "2daa4ddc898755c12baf28939abdc9e6",
+      "sha256": "56474dc07d7cb1db725c8d655fc851c84e75028fe6868744b0e58ff3945ff2c1"
+    },
+    "PWOS6i/使用教程.txt": {
+      "size": 9261,
+      "md5": "7153b28a8190a93ab8163d9ef08b85ee",
+      "sha256": "e7bd7a271e385d2720d68b3013b57b01f364445c6a373e0a28f9fc601144e20d"
+    },
+    "PWOS6i/i18n_extra.json": {
+      "size": 267845,
+      "md5": "33b13bc674ad7bae03b3c5d78f7cdfc7",
+      "sha256": "2581382f78827b213eae1288c81f270f8a7841e96da3cb55105b05b051649514"
+    },
+    "PWOS6i/std_lib.py": {
+      "size": 150718,
+      "md5": "96aba293b7d14e516346f9cbc4855989",
+      "sha256": "715dcfce6ba341f3123fdb6b37c8e7400904af49ffdbd7cbb3b20c75fabc143e"
+    }
+  }
+}
