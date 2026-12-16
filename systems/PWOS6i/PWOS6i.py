@@ -26738,8 +26738,21 @@ class DeveloperModeFunctions:
                 found = False
                 for t in node.targets:
                     if isinstance(t, _ast.Name) and t.id == 'R_PWOS6i':
-                        if isinstance(node.value, _ast.Constant) and isinstance(node.value.value, str):
-                            tmpl_src = node.value.value
+                        # [FIX] 模板由多段字符串用 + 拼接(ast.BinOp)，递归收集所有字符串常量片段，
+                        # 兼容“单一 Constant”与“多段拼接”两种写法，避免误报“未找到模板字符串”。
+                        def _collect_str(_n, _out):
+                            if isinstance(_n, _ast.Constant) and isinstance(_n.value, str):
+                                _out.append(_n.value)
+                            elif isinstance(_n, _ast.BinOp) and isinstance(_n.op, _ast.Add):
+                                _collect_str(_n.left, _out)
+                                _collect_str(_n.right, _out)
+                        _parts = []
+                        try:
+                            _collect_str(node.value, _parts)
+                        except Exception:
+                            _parts = []
+                        if _parts:
+                            tmpl_src = ''.join(_parts)
                             found = True
                             break
                 if found:
@@ -53669,8 +53682,21 @@ class DeveloperModeFunctions:
                 found = False
                 for t in node.targets:
                     if isinstance(t, _ast.Name) and t.id == 'R_PWOS6i':
-                        if isinstance(node.value, _ast.Constant) and isinstance(node.value.value, str):
-                            tmpl_src = node.value.value
+                        # [FIX] 模板由多段字符串用 + 拼接(ast.BinOp)，递归收集所有字符串常量片段，
+                        # 兼容“单一 Constant”与“多段拼接”两种写法，避免误报“未找到模板字符串”。
+                        def _collect_str(_n, _out):
+                            if isinstance(_n, _ast.Constant) and isinstance(_n.value, str):
+                                _out.append(_n.value)
+                            elif isinstance(_n, _ast.BinOp) and isinstance(_n.op, _ast.Add):
+                                _collect_str(_n.left, _out)
+                                _collect_str(_n.right, _out)
+                        _parts = []
+                        try:
+                            _collect_str(node.value, _parts)
+                        except Exception:
+                            _parts = []
+                        if _parts:
+                            tmpl_src = ''.join(_parts)
                             found = True
                             break
                 if found:

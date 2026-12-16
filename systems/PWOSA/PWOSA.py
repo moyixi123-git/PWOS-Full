@@ -14074,9 +14074,14 @@ class LibraryManager:
                 else:
                     missing.append(lib)
                     safe_print("%s %-20s - %s (版本可能过低)" % (_color("93", "[WARN]"), lib['name'], lib['desc']))
-            except ImportError:
+            except (ImportError, OSError) as e:
+                # 库缺失(ImportError) 或 库在但底层系统库缺失(OSError, 如安卓缺 PortAudio) 都按"不可用"处理,
+                # 避免异常逃逸到安全引导导致整个库管理功能被误禁用
                 missing.append(lib)
-                safe_print("%s %-20s - %s (需要安装)" % (_color("91", "[FAIL]"), lib['name'], lib['desc']))
+                _reason = str(e) or ""
+                safe_print("%s %-20s - %s (需要安装%s)" % (
+                    _color("91", "[FAIL]"), lib['name'], lib['desc'],
+                    ("：" + _reason[:40]) if _reason else ""))
         safe_print("\n[STATS] 统计: %d 个已安装, %d 个未安装" % (len(installed), len(missing)))
         if missing:
             safe_print("\n缺少以下库:")
@@ -26742,8 +26747,21 @@ class DeveloperModeFunctions:
                 found = False
                 for t in node.targets:
                     if isinstance(t, _ast.Name) and t.id == 'R_PWOSA':
-                        if isinstance(node.value, _ast.Constant) and isinstance(node.value.value, str):
-                            tmpl_src = node.value.value
+                        # [FIX] 模板由多段字符串用 + 拼接(ast.BinOp)，递归收集所有字符串常量片段，
+                        # 兼容“单一 Constant”与“多段拼接”两种写法，避免误报“未找到模板字符串”。
+                        def _collect_str(_n, _out):
+                            if isinstance(_n, _ast.Constant) and isinstance(_n.value, str):
+                                _out.append(_n.value)
+                            elif isinstance(_n, _ast.BinOp) and isinstance(_n.op, _ast.Add):
+                                _collect_str(_n.left, _out)
+                                _collect_str(_n.right, _out)
+                        _parts = []
+                        try:
+                            _collect_str(node.value, _parts)
+                        except Exception:
+                            _parts = []
+                        if _parts:
+                            tmpl_src = ''.join(_parts)
                             found = True
                             break
                 if found:
@@ -41009,9 +41027,14 @@ class LibraryManager:
                 else:
                     missing.append(lib)
                     safe_print("%s %-20s - %s (版本可能过低)" % (_color("93", "[WARN]"), lib['name'], lib['desc']))
-            except ImportError:
+            except (ImportError, OSError) as e:
+                # 库缺失(ImportError) 或 库在但底层系统库缺失(OSError, 如安卓缺 PortAudio) 都按"不可用"处理,
+                # 避免异常逃逸到安全引导导致整个库管理功能被误禁用
                 missing.append(lib)
-                safe_print("%s %-20s - %s (需要安装)" % (_color("91", "[FAIL]"), lib['name'], lib['desc']))
+                _reason = str(e) or ""
+                safe_print("%s %-20s - %s (需要安装%s)" % (
+                    _color("91", "[FAIL]"), lib['name'], lib['desc'],
+                    ("：" + _reason[:40]) if _reason else ""))
         safe_print("\n[STATS] 统计: %d 个已安装, %d 个未安装" % (len(installed), len(missing)))
         if missing:
             safe_print("\n缺少以下库:")
@@ -53677,8 +53700,21 @@ class DeveloperModeFunctions:
                 found = False
                 for t in node.targets:
                     if isinstance(t, _ast.Name) and t.id == 'R_PWOSA':
-                        if isinstance(node.value, _ast.Constant) and isinstance(node.value.value, str):
-                            tmpl_src = node.value.value
+                        # [FIX] 模板由多段字符串用 + 拼接(ast.BinOp)，递归收集所有字符串常量片段，
+                        # 兼容“单一 Constant”与“多段拼接”两种写法，避免误报“未找到模板字符串”。
+                        def _collect_str(_n, _out):
+                            if isinstance(_n, _ast.Constant) and isinstance(_n.value, str):
+                                _out.append(_n.value)
+                            elif isinstance(_n, _ast.BinOp) and isinstance(_n.op, _ast.Add):
+                                _collect_str(_n.left, _out)
+                                _collect_str(_n.right, _out)
+                        _parts = []
+                        try:
+                            _collect_str(node.value, _parts)
+                        except Exception:
+                            _parts = []
+                        if _parts:
+                            tmpl_src = ''.join(_parts)
                             found = True
                             break
                 if found:
@@ -67237,7 +67273,7 @@ class A_ChatManager:
         self._start_server()
         self._start_heartbeat()
         self._start_message_processor()
-        safe_print(_a_t("✅ 聊天已启动 (用户: ", "✅ Chat started (user: ") + self.username + ")")
+        safe_print(_a_t(" 聊天已启动 (用户: ", " Chat started (user: ") + self.username + ")")
 
     def _start_discovery(self):
         def listener():
@@ -67257,7 +67293,7 @@ class A_ChatManager:
                         if info.get("type") == "discovery" and info.get("username"):
                             with self._lock:
                                 self.peers[addr[0]] = {"username": info["username"], "last_seen": time.time()}
-                            safe_print(_a_t("🔗 新设备: ", "🔗 New device: ") + info["username"] + " (" + addr[0] + ")")
+                            safe_print(_a_t(" 新设备: ", " New device: ") + info["username"] + " (" + addr[0] + ")")
                 except Exception:
                     pass
             try:
@@ -67326,7 +67362,7 @@ class A_ChatManager:
                 with self._lock:
                     for ip in list(self.peers.keys()):
                         if now - self.peers[ip]["last_seen"] > 30:
-                            safe_print(_a_t("🔌 离线: ", "🔌 Offline: ") + self.peers[ip]["username"])
+                            safe_print(_a_t(" 离线: ", " Offline: ") + self.peers[ip]["username"])
                             del self.peers[ip]
                 time.sleep(10)
 
@@ -67341,7 +67377,7 @@ class A_ChatManager:
                     with self._lock:
                         self.messages.append(chat_msg)
                         self._conversation_log.append(chat_msg.to_dict())
-                    safe_print("\n💬 [" + chat_msg.sender + "]: " + chat_msg.content)
+                    safe_print("\n [" + chat_msg.sender + "]: " + chat_msg.content)
                 except Exception:
                     pass
 
@@ -67356,7 +67392,7 @@ class A_ChatManager:
             self._conversation_log.append(self.messages[-1].to_dict())
             peers = list(self.peers.keys())
         if not peers:
-            safe_print(_a_t("⚠️ 没有在线设备", "⚠️ No online devices"))
+            safe_print(_a_t(" 没有在线设备", " No online devices"))
             return False
         for ip in peers:
             try:
@@ -67395,7 +67431,7 @@ class A_ChatManager:
         if self._conversation_log:
             path = self.save_conversation()
             if path:
-                safe_print(_a_t("✅ 对话已保存: ", "✅ Conversation saved: ") + path)
+                safe_print(_a_t(" 对话已保存: ", " Conversation saved: ") + path)
         try:
             if self._sock:
                 self._sock.close()
@@ -67426,7 +67462,7 @@ class PWOSAExtensions:
             pass
         try:
             import psutil
-            safe_print(_a_t("📊 实时状态:", "📊 Live status:"))
+            safe_print(_a_t(" 实时状态:", " Live status:"))
             safe_print("  CPU: %s%%" % psutil.cpu_percent(interval=0.5))
             mem = psutil.virtual_memory()
             safe_print(_a_t("  内存: %.1f%% (%dMB/%dMB)", "  Memory: %.1f%% (%dMB/%dMB)") %
@@ -81061,7 +81097,7 @@ class A_ChatManager:
         self._start_server()
         self._start_heartbeat()
         self._start_message_processor()
-        safe_print(_a_t("✅ 聊天已启动 (用户: ", "✅ Chat started (user: ") + self.username + ")")
+        safe_print(_a_t(" 聊天已启动 (用户: ", " Chat started (user: ") + self.username + ")")
 
     def _start_discovery(self):
         def listener():
@@ -81081,7 +81117,7 @@ class A_ChatManager:
                         if info.get("type") == "discovery" and info.get("username"):
                             with self._lock:
                                 self.peers[addr[0]] = {"username": info["username"], "last_seen": time.time()}
-                            safe_print(_a_t("🔗 新设备: ", "🔗 New device: ") + info["username"] + " (" + addr[0] + ")")
+                            safe_print(_a_t(" 新设备: ", " New device: ") + info["username"] + " (" + addr[0] + ")")
                 except Exception:
                     pass
             try:
@@ -81150,7 +81186,7 @@ class A_ChatManager:
                 with self._lock:
                     for ip in list(self.peers.keys()):
                         if now - self.peers[ip]["last_seen"] > 30:
-                            safe_print(_a_t("🔌 离线: ", "🔌 Offline: ") + self.peers[ip]["username"])
+                            safe_print(_a_t(" 离线: ", " Offline: ") + self.peers[ip]["username"])
                             del self.peers[ip]
                 time.sleep(10)
 
@@ -81165,7 +81201,7 @@ class A_ChatManager:
                     with self._lock:
                         self.messages.append(chat_msg)
                         self._conversation_log.append(chat_msg.to_dict())
-                    safe_print("\n💬 [" + chat_msg.sender + "]: " + chat_msg.content)
+                    safe_print("\n [" + chat_msg.sender + "]: " + chat_msg.content)
                 except Exception:
                     pass
 
@@ -81180,7 +81216,7 @@ class A_ChatManager:
             self._conversation_log.append(self.messages[-1].to_dict())
             peers = list(self.peers.keys())
         if not peers:
-            safe_print(_a_t("⚠️ 没有在线设备", "⚠️ No online devices"))
+            safe_print(_a_t(" 没有在线设备", " No online devices"))
             return False
         for ip in peers:
             try:
@@ -81219,7 +81255,7 @@ class A_ChatManager:
         if self._conversation_log:
             path = self.save_conversation()
             if path:
-                safe_print(_a_t("✅ 对话已保存: ", "✅ Conversation saved: ") + path)
+                safe_print(_a_t(" 对话已保存: ", " Conversation saved: ") + path)
         try:
             if self._sock:
                 self._sock.close()
@@ -81250,7 +81286,7 @@ class PWOSAExtensions:
             pass
         try:
             import psutil
-            safe_print(_a_t("📊 实时状态:", "📊 Live status:"))
+            safe_print(_a_t(" 实时状态:", " Live status:"))
             safe_print("  CPU: %s%%" % psutil.cpu_percent(interval=0.5))
             mem = psutil.virtual_memory()
             safe_print(_a_t("  内存: %.1f%% (%dMB/%dMB)", "  Memory: %.1f%% (%dMB/%dMB)") %
