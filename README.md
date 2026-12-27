@@ -22,6 +22,24 @@
 
 > PWOS 是一套用 Python 编写的「模拟操作系统」教学/爱好者项目，并非真正的操作系统，而是模拟命令行操作的程序集合——用户管理、文件系统、防火墙、脚本引擎、AI 助手、七层加密等。
 
+### 30 秒跑起来
+
+```bash
+git clone https://github.com/moyixi123-git/PWOS-Full.git && cd PWOS-Full
+python3 systems/PWOSA/PWOSA.py
+```
+
+手机 Termux：`pkg install python -y && termux-setup-storage`，再执行上面第二行即可。Python 3.8+，起步零第三方依赖，不用联网。
+
+### 它不是纸面项目
+
+- **一部能跑的 Python 演进史**：从 1 代 2,700 行的 12 个类骨架，一路长到 A 系统 81,000 行、114 个类、七层加密 + 内存保护 + AI 底座，想学哪一段就打开哪一代。
+- **真的接过硬件**：树莓派 5 + Pico + GPS 做过小车定位；6i + 30 个 GPS 节点画过 300㎡ 全屋坐标热力图。
+- **手机、局域网都能玩**：A 系统带 21 项扩展菜单、`.pwos` 脚本引擎、主控/被控互传文件、AI 助手与多语言包。
+- **永久免费开源**，附一键安装器、MD5/SHA256 校验值和中英双语教程。
+
+> 第一次上手建议直接从 **PWOSA（A 系统）** 进，其余 11 个系统按代际排好，一视同仁。
+
 ---
 
 ### 一、系统一览表
@@ -154,7 +172,7 @@ PWOS-Full/
 
 **运行方式**
 ```bash
-python3 PWOS6i/PWOS6i.py
+python3 systems/PWOS6i/PWOS6i.py
 ```
 `std_lib.py`、`i18n_extra.*` 需与主程序放在同一目录。需要 Python 3.8+。
 
@@ -204,6 +222,24 @@ python3 PWOS6i/PWOS6i.py
 ## 🇺🇸 English Version
 
 > PWOS is an "operating system simulator" educational/hobby project written in Python. It is **not a real operating system**, but a collection of programs that simulate command-line operations — user management, file systems, firewall, script engine, AI assistant, seven-layer encryption, and more.
+
+### Try it in 30 seconds
+
+```bash
+git clone https://github.com/moyixi123-git/PWOS-Full.git && cd PWOS-Full
+python3 systems/PWOSA/PWOSA.py
+```
+
+On Android/Termux: `pkg install python -y && termux-setup-storage`, then run the second line above. Python 3.8+, no third-party dependencies to get started, works offline.
+
+### More than a paper project
+
+- **A runnable history of Python engineering**: from Gen 1 (2,700 lines, 12 class skeletons) to A System (81,000 lines, 114 classes, seven-layer encryption, memory guard, AI-driven core). Open any generation you want to study.
+- **Real hardware, real data**: a Raspberry Pi 5 + Pico + GPS rover, and a 300 m² indoor coordinate heatmap built with 6i + 30 GPS nodes.
+- **Phone & LAN ready**: A System ships 21 extension menus, a `.pwos` script engine, master/controlled file transfer, AI assistant and multi-language packs.
+- **Free and open source forever**, with a one-click installer, MD5/SHA256 checksums and bilingual guides.
+
+> New here? Start with **PWOSA (A System)**. The other 11 systems are organized by generation and treated equally.
 
 ---
 
@@ -337,9 +373,9 @@ A new-era work with a brand-new architecture — the fusion of 6i and T. Main pr
 
 **How to run**
 ```bash
-python3 PWOS6i/PWOS6i.py
+python3 systems/PWOS6i/PWOS6i.py
 ```
-`std_lib.py` and `i18n_extra.*` must be placed in the same directory as the main program. Requires Python 3.8+.
+`std_lib.py` and `i18n_extra.*` must be placed in the same directory as the main program. Requires Python 3.8+. For the latest A System: `python3 systems/PWOSA/PWOSA.py`.
 
 **Security notes**
 1. **Checksums**: `installer/PWOS_系统自动安装器_校验.txt` provides MD5 / SHA256. Note — checksums only prove the files match what was packaged, **not that the source is trustworthy**.
