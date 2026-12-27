@@ -1,4 +1,4 @@
 # GitHub shows a "Sponsor" button on the repo page linking to this URL.
 # Alipay QR codes are images, not web pages, so the button points to the
 # sponsor section of the README where the QR code is displayed.
-custom: ["https://github.com/moyixi123-git/PWOS-Full#sponsor"]
+custom: ["https://github.com/pwos-io/PWOS-Full#sponsor"]

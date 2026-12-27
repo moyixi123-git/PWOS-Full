@@ -1,5 +1,5 @@
 # PWOS3 - Python WOW Operating System
-# Copyright (c) 2024-2026 moyixi123-git
+# Copyright (c) 2024-2026 pwos-io
 # 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "repo": "moyixi123-git/PWOS-Full",
+  "repo": "pwos-io/PWOS-Full",
   "branch": "main",
   "generated": "2026-12-16T08:54:05Z",
   "note": "PWOS 在线更新校验清单：files 中的 key 对应仓库 systems/ 下的相对路径，sha256 为内容校验。",
@@ -11,14 +11,14 @@
       "sha256": "7f2b0f4c71f70f444a707b6382aed804667243f372a19c1001460bfa644c7178"
     },
     "PWOS3/PWOS3.py": {
-      "size": 812401,
-      "md5": "413338b76b4ae020254106041aa0a4c1",
-      "sha256": "97400cf168e72a4fb08b197f8b23d3f4b0af2bdfdfda8eded047e897ec416ab3"
+      "size": 812395,
+      "md5": "5001626e13f7999281d80d77387aba68",
+      "sha256": "bed8c3b49264cc65e6b3ceab64832e06b52713626f4449172f036b583f466cba"
     },
     "PWOS3/std_lib.py": {
-      "size": 146540,
-      "md5": "75f10bd51b4135de3c992f8a3172f309",
-      "sha256": "50bee2f6a259ace0bb78319cba47995e9fb79b68d04216ae4d310adc3c4c1592"
+      "size": 146534,
+      "md5": "abccf68b455ba07809234cf70c1a2c35",
+      "sha256": "662b797ca554e62c4426abf81f2caeb732951a5cb05c23c2e08257430ff5c7e9"
     },
     "PWOS2/使用教程.txt": {
       "size": 7211,

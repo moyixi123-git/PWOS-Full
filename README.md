@@ -25,12 +25,12 @@
 > 📢 **账号名已更新**：本仓库所属账号已由 `moyixi123-git` 更名为 **`pwos-io`**。旧链接会自动跳转到新地址，访问时请留意新名称。
 > Account renamed: `moyixi123-git` → **`pwos-io`**. Old links redirect automatically.
 
-> 🌐 **项目展示页 / Showcase**：https://moyixi123-git.github.io/PWOS-Full/ （含两年完整编年史）
+> 🌐 **项目展示页 / Showcase**：https://pwos-io.github.io/PWOS-Full/ （含两年完整编年史）
 
 ### 30 秒跑起来
 
 ```bash
-git clone https://github.com/moyixi123-git/PWOS-Full.git && cd PWOS-Full
+git clone https://github.com/pwos-io/PWOS-Full.git && cd PWOS-Full
 python3 systems/PWOSA/PWOSA.py
 ```
 
@@ -231,7 +231,7 @@ python3 systems/PWOS6i/PWOS6i.py
 ### Try it in 30 seconds
 
 ```bash
-git clone https://github.com/moyixi123-git/PWOS-Full.git && cd PWOS-Full
+git clone https://github.com/pwos-io/PWOS-Full.git && cd PWOS-Full
 python3 systems/PWOSA/PWOSA.py
 ```
 

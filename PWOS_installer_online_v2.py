@@ -364,7 +364,7 @@ AGREEMENT = """1. 离线模式只做解压与文件写入：不联网、不采�
 2. 所有内置文件在打包时已记录大小与 MD5；安装前校验内置数据，安装后逐文件复核。
 3. 哈希一致只能说明文件与打包时相同，不能证明来源可信；请只运行你信任的安装器/官方仓库。
 4. 同名文件不静默覆盖：默认先备份为 .bak.时间戳，再写入新文件。
-5. 在线更新仅从 GitHub 官方仓库（moyixi123-git/PWOS-Full）获取文件，对每个文件做 SHA256+MD5 双重校验，失败即中止；仅在用户主动触发时联网。
+5. 在线更新仅从 GitHub 官方仓库（pwos-io/PWOS-Full）获取文件，对每个文件做 SHA256+MD5 双重校验，失败即中止；仅在用户主动触发时联网。
 6. 系统运行后的数据由各系统自行管理；安装器不采集任何信息。"""
 
 
@@ -685,7 +685,7 @@ def install_files(target, blobs, mode):
 
 
 # ==================== 在线更新模块（GitHub 源 + SHA256 校验） ====================
-REPO_OWNER = "moyixi123-git"
+REPO_OWNER = "pwos-io"
 REPO_NAME = "PWOS-Full"
 BRANCH = "main"
 RAW_BASE = "https://raw.githubusercontent.com/%s/%s/%s/" % (REPO_OWNER, REPO_NAME, BRANCH)
