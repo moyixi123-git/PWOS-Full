@@ -22,6 +22,9 @@
 
 > PWOS 是一套用 Python 编写的「模拟操作系统」教学/爱好者项目，并非真正的操作系统，而是模拟命令行操作的程序集合——用户管理、文件系统、防火墙、脚本引擎、AI 助手、七层加密等。
 
+> 📢 **账号名已更新**：本仓库所属账号已由 `moyixi123-git` 更名为 **`pwos-io`**。旧链接会自动跳转到新地址，访问时请留意新名称。
+> Account renamed: `moyixi123-git` → **`pwos-io`**. Old links redirect automatically.
+
 > 🌐 **项目展示页 / Showcase**：https://moyixi123-git.github.io/PWOS-Full/ （含两年完整编年史）
 
 ### 30 秒跑起来

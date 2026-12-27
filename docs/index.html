@@ -29,6 +29,11 @@ body::before{
 a{color:inherit;text-decoration:none}
 code,pre,.mono{font-family:"JetBrains Mono","SF Mono",Consolas,"Courier New",monospace}
 
+
+.rename-notice{background:linear-gradient(90deg,rgba(91,140,255,.14),rgba(56,232,198,.10));border-bottom:1px solid rgba(91,140,255,.3);padding:10px 16px;text-align:center;font-size:13px;color:var(--txt)}
+.rename-notice b{color:var(--c1)}
+.rename-notice code{font-size:12.5px;color:var(--c2)}
+
 /* nav */
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(8,13,24,.78);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
@@ -144,9 +149,10 @@ footer .warn{margin-top:10px;font-size:11.5px;color:#7c8ba8}
 </head>
 <body>
 
+<div class="rename-notice">📢 账号名已更新：原 <code>moyixi123-git</code> 已更名为 <b>pwos-io</b>　·　旧链接会自动跳转到新地址，需要访问的用户请留意新名称</div>
 <nav>
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>PWOS 全家桶</div>
+    <div class="brand"><span class="dot"></span>PWOS 全家桶 <span style="font-size:11px;color:var(--c2);font-weight:600">@pwos-io</span></div>
     <div class="navlinks">
       <a href="#features">亮点</a>
       <a href="#history">历程</a>
