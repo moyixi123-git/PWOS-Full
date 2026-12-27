@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PWOS 全家桶 · 一套能跑起来的 Python 操作系统模拟家族</title>
+<meta name="description" content="PWOS 全家桶：12 个从 2,700 行演进到 81,000 行的 Python 模拟操作系统，七层加密、脚本引擎、AI 助手，支持 Termux 与真实 GPS 硬件，永久免费开源。">
+<style>
+:root{
+  --bg:#080d18; --bg2:#0d1526; --card:#111c30; --card2:#16233b;
+  --line:rgba(130,170,230,.16); --txt:#e8f0ff; --sub:#96a9c8; --dim:#6c81a5;
+  --c1:#38e8c6; --c2:#5b8cff; --c3:#a97bff; --red:#ff6b81;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%,rgba(56,232,198,.12),transparent 60%),
+    radial-gradient(50rem 35rem at 90% 5%,rgba(91,140,255,.14),transparent 60%),
+    radial-gradient(45rem 30rem at 50% 100%,rgba(169,123,255,.08),transparent 60%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+code,pre,.mono{font-family:"JetBrains Mono","SF Mono",Consolas,"Courier New",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(8,13,24,.78);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.brand .dot{width:11px;height:11px;border-radius:3px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 14px var(--c1)}
+.navlinks{display:flex;gap:22px;font-size:14px;color:var(--sub)}
+.navlinks a:hover{color:var(--c1)}
+.navcta{border:1px solid rgba(56,232,198,.45);color:var(--c1);padding:7px 15px;border-radius:9px;font-size:13px;font-weight:700;transition:.2s}
+.navcta:hover{background:rgba(56,232,198,.12)}
+@media(max-width:720px){.navlinks{display:none}}
+
+/* hero */
+.hero{padding:84px 0 56px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--c1);letter-spacing:.3px}
+.badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+h1{font-size:clamp(34px,6.5vw,62px);line-height:1.18;margin:24px 0 14px;letter-spacing:-1px;font-weight:850}
+h1 .grad{background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;margin:0 auto;font-size:17px;color:var(--sub)}
+.lead strong{color:var(--txt);font-weight:600}
+.btns{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin:34px 0 16px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:11px;font-weight:700;font-size:15px;transition:.2s}
+.btn-main{background:linear-gradient(100deg,var(--c1),var(--c2));color:#06121c;box-shadow:0 8px 28px rgba(56,232,198,.22)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(56,232,198,.32)}
+.btn-ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--c2);background:rgba(91,140,255,.08)}
+.hint{font-size:12.5px;color:var(--dim)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:46px 0 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 12px;text-align:center}
+.stat b{display:block;font-size:26px;font-weight:850;color:var(--c1);line-height:1.2}
+.stat span{font-size:12px;color:var(--sub)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}}
+
+/* sections */
+section{padding:64px 0}
+.sec-h{text-align:center;margin-bottom:38px}
+.sec-h .kicker{font-size:12px;letter-spacing:2px;color:var(--c1);text-transform:uppercase;font-weight:700}
+.sec-h h2{font-size:clamp(25px,4vw,36px);margin:10px 0 8px;letter-spacing:-.5px}
+.sec-h p{color:var(--sub);font-size:15px}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,232,198,.35)}
+.card .ico{font-size:24px;margin-bottom:12px;display:block}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{font-size:14px;color:var(--sub)}
+.card .tag{display:inline-block;margin-top:14px;font-size:11.5px;color:var(--c1);background:rgba(56,232,198,.08);border:1px solid rgba(56,232,198,.2);padding:3px 9px;border-radius:6px}
+
+/* history timeline */
+.tl{position:relative;max-width:820px;margin:0 auto;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--c1),var(--c2),var(--c3))}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 20px;margin-bottom:13px}
+.ev::before{content:"";position:absolute;left:-31px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--c1);box-shadow:0 0 10px rgba(56,232,198,.45)}
+.ev:nth-child(n+5)::before{border-color:var(--c2)}
+.ev:nth-child(n+8)::before{border-color:var(--c3)}
+.ev .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.ev .date{font-size:12px;color:var(--c1);font-weight:700}
+.ev .ver{font-size:11px;color:var(--c2);background:rgba(91,140,255,.1);border:1px solid rgba(91,140,255,.25);padding:2px 8px;border-radius:5px}
+.ev h4{font-size:15.5px}
+.ev p{font-size:13.5px;color:var(--sub);margin-top:4px}
+.quote{max-width:780px;margin:0 auto 30px;padding:18px 22px;border-left:3px solid var(--c1);background:rgba(56,232,198,.05);border-radius:0 12px 12px 0;font-size:14.5px;color:var(--txt)}
+.quote small{display:block;margin-top:8px;color:var(--dim);font-size:12px}
+
+/* terminal + real cases */
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.term{background:#060a12;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.term .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0d1422}
+.term .bar i{width:10px;height:10px;border-radius:50%;display:block}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px;font-size:12px;color:var(--dim)}
+.term pre{padding:18px 20px;font-size:12.8px;line-height:1.85;color:#b9d6ff;overflow-x:auto;flex:1}
+.term .g{color:var(--c1)}.term .b{color:var(--c2)}.term .p{color:var(--c3)}.term .y{color:#ffd27d}
+.casebox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.case{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.case h4{font-size:15px;color:var(--c1);margin-bottom:6px}
+.case p{font-size:13px;color:var(--sub)}
+.case .meta{font-size:11.5px;color:var(--dim);margin-top:7px}
+
+/* quickstart */
+.qs{background:linear-gradient(160deg,var(--card),#0a1222);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:760px;margin:0 auto}
+.cmd{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#060a12;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0;overflow-x:auto}
+.cmd code{font-size:13.5px;color:var(--c1);white-space:nowrap}
+.cmd code .c{color:var(--dim)}
+.copy{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--sub);font-size:11.5px;padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:.2s}
+.copy:hover{color:var(--c1);border-color:var(--c1)}
+.qs .note{font-size:13px;color:var(--sub);margin-top:14px}
+
+/* family */
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+@media(max-width:820px){.fam{grid-template-columns:repeat(2,1fr)}}
+.f{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.f b{color:var(--txt);font-size:14.5px}
+.f .l{font-size:11.5px;color:var(--dim);margin-top:3px}
+.f .d{font-size:12.5px;color:var(--sub);margin-top:7px}
+.f.hi{border-color:rgba(56,232,198,.4);background:linear-gradient(160deg,rgba(56,232,198,.08),var(--card))}
+.f.hi b{color:var(--c1)}
+
+/* sponsor + footer */
+.sponsor{background:linear-gradient(160deg,var(--card),#0a1222);border:1px solid var(--line);border-radius:18px;padding:30px;text-align:center;max-width:600px;margin:0 auto}
+.sponsor h3{font-size:20px;margin-bottom:8px}
+.sponsor p{font-size:14px;color:var(--sub)}
+.qr{margin:20px auto 0;width:190px;height:190px;border-radius:12px;background:#fff;padding:8px;display:flex;align-items:center;justify-content:center}
+.qr img{width:100%;height:100%;object-fit:contain}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--dim);font-size:12.5px}
+footer a{color:var(--c2)}
+footer .warn{margin-top:10px;font-size:11.5px;color:#7c8ba8}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PWOS 全家桶</div>
+    <div class="navlinks">
+      <a href="#features">亮点</a>
+      <a href="#history">历程</a>
+      <a href="#real">真案例</a>
+      <a href="#start">上手</a>
+      <a href="#family">12 个系统</a>
+      <a href="#sponsor">支持</a>
+    </div>
+    <a class="navcta" href="https://github.com/moyixi123-git/PWOS-Full" target="_blank">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="badge"><span class="pulse"></span>MIT 开源 · 永久免费 · 2026 正式版</div>
+  <h1>一套<span class="grad">能跑起来</span>的<br>Python 操作系统模拟家族</h1>
+  <p class="lead">不是 PPT，也不是空壳。<strong>12 个系统、从 2,700 行一路长到 81,000 行</strong>：用户管理、七层加密、脚本引擎、AI 助手、局域网协作，能装进手机 Termux，也真的接过树莓派和 GPS。</p>
+  <div class="btns">
+    <a class="btn btn-main" href="https://github.com/moyixi123-git/PWOS-Full" target="_blank">去 GitHub 看源码 ↗</a>
+    <a class="btn btn-ghost" href="https://github.com/moyixi123-git/PWOS-Full/releases/tag/v4.5-pwosa" target="_blank">下载一键安装包 ↓</a>
+    <a class="btn btn-ghost" href="history.html">📖 两年完整编年史 →</a>
+  </div>
+  <div class="hint">Python 3.8+ · 起步零第三方依赖 · 中英双语教程 · 附 MD5 / SHA256 校验</div>
+
+  <div class="stats">
+    <div class="stat"><b>12</b><span>代际齐全的系统</span></div>
+    <div class="stat"><b>81.5k</b><span>A 系统源码行数</span></div>
+    <div class="stat"><b>7 层</b><span>加密 + 内存保护</span></div>
+    <div class="stat"><b>114</b><span>A 系统类数量</span></div>
+    <div class="stat"><b>5</b><span>内置语言包</span></div>
+  </div>
+</header>
+
+<section id="features" class="wrap">
+  <div class="sec-h">
+    <div class="kicker">Why PWOS</div>
+    <h2>凭什么值得点个 Star</h2>
+    <p>它把「学 Python」和「做一个真能玩的系统」拧在了一起</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="ico">📈</span>
+      <h3>一部能运行的演进史</h3>
+      <p>从 1 代明文密码、12 个类骨架，到 A 系统 114 个类、七层加密。想研究哪一段，就打开哪一代的源码，全部可跑。</p>
+      <span class="tag">PWOS1 → PWOSA</span>
+    </div>
+    <div class="card">
+      <span class="ico">🔐</span>
+      <h3>认真做过的安全设计</h3>
+      <p>四层加密到七层加密的继承关系、暗号恢复槽、内存锁页与反调试告警、自动锁定超时验证，还有一份诚实的「安全边界」说明。</p>
+      <span class="tag">SevenLayerEncryption</span>
+    </div>
+    <div class="card">
+      <span class="ico">🛰️</span>
+      <h3>真能连硬件、真有数据</h3>
+      <p>树莓派 5 + Pico + GPS 做过小车定位；6i + 30 个 GPS 节点画过 300㎡ 全屋坐标热力图。不是 demo 里的假数据。</p>
+      <span class="tag">真实项目</span>
+    </div>
+    <div class="card">
+      <span class="ico">📱</span>
+      <h3>手机也能完整跑</h3>
+      <p>Termux 下直接启动 A 系统，21 项扩展菜单、<code>.pwos</code> 脚本、主控/被控互传文件、AI 助手，通勤路上也能折腾。</p>
+      <span class="tag">Termux 友好</span>
+    </div>
+    <div class="card">
+      <span class="ico">🤖</span>
+      <h3>AI 是底座，不是插件</h3>
+      <p>A 系统 AI 相关代码命中 6,700 余处，带 Agent 四阶段流程、OpenAI 兼容的 AI Portal，以及可扩展的脚本应用入口。</p>
+      <span class="tag">AI-driven</span>
+    </div>
+    <div class="card">
+      <span class="ico">🕊️</span>
+      <h3>干净、自由、一视同仁</h3>
+      <p>MIT 协议，全部源码、安装器、教程永久免费。11 个老系统与新 A 系统配套文件一视同仁，随时可查校验值。</p>
+      <span class="tag">MIT License</span>
+    </div>
+  </div>
+</section>
+
+<section id="history" class="wrap">
+  <div class="sec-h">
+    <div class="kicker">The Origin</div>
+    <h2>从一行用户管理，到 81,000 行</h2>
+    <p>下面每一个日期，都能在最初的对话记录里找到出处</p>
+  </div>
+  <div class="quote">
+    「这是我自己创建的，Python os，简称 python 系统，我才 12 岁，刚上初中，就做出了这个玩意，但他只能作为一个模拟系统，也可以说是像个容器一样。」
+    <small>—— 2025 年 10 月 24 日，作者第一次介绍自己的作品</small>
+  </div>
+  <div class="tl">
+    <div class="ev">
+      <div class="top"><span class="date">2025.10</span><span class="ver">起点</span></div>
+      <h4>用户管理系统 OS v1.1</h4>
+      <p>一个跑在 Python 标准库上的用户管理小系统：增删改查、星号密码、备份恢复、防火墙和更新机制，数据目录锚定脚本同级。几乎零第三方依赖的习惯，从第一天就定下了。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2025.12</span><span class="ver">v3.0</span></div>
+      <h4>快速命令、真防火墙与 AI 小助手</h4>
+      <p>加入 <code>12/1</code> 这种直达子菜单的快速访问、真正生效的网络防火墙、删除前二次认证，以及按需安装的 DeepSeek / 通义千问 AI 助手。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.01</span><span class="ver">PWOS2</span></div>
+      <h4>架构定型 · PBKDF2 加盐哈希</h4>
+      <p>中文类骨架推倒重写为 46 个英文类，密码换成 PBKDF2-HMAC-SHA256，加上智能库检测与安装、增量更新、三种终端风格模拟。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.05</span><span class="ver">PWOS3</span></div>
+      <h4>四层加密与脚本引擎诞生 ★</h4>
+      <p>一次架构级跃迁：<code>QuadLayerEncryption</code> 四层加密全量落盘，<code>ScriptEngine</code> 支持 <code>.pwos</code> 脚本动态扩展菜单，还接上了本地 GGUF 大模型，离线可用。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.06–07</span><span class="ver">PWOS4</span></div>
+      <h4>国际化与暗号恢复</h4>
+      <p>中英双语实时切换，并设计了独立于口令的暗号恢复机制：五次提问、答错锁定、成功后发三天有效的临时密钥。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.08–09</span><span class="ver">PWOS5 / E / F</span></div>
+      <h4>安全加固，同时分出嵌入式血脉</h4>
+      <p>原生加密后端、沙箱、安全启动、GPU/图像能力上线；同期派生 PWOSE / PWOSF 两条嵌入式支线，面向 Pico、ESP32 等板卡。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.10</span><span class="ver">PWOS6 / T</span></div>
+      <h4>主线集大成与工具协作分支</h4>
+      <p>PWOS6 把用户管理、AI 助手、备份、防火墙全部拉满；PWOST 则专攻局域网通讯、性能监控与自建工具库。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.11</span><span class="ver">PWOS6i</span></div>
+      <h4>七层加密 + 内存保护 ★</h4>
+      <p>从四层升级到七层（熵源 / 口令 / 设备 / 混合 / 包裹 / 完整性 / 内存），加入 <code>MemoryGuard</code> 禁 core dump、锁页与反调试告警，扩展中心与 Agent 四阶段登场。</p>
+    </div>
+    <div class="ev">
+      <div class="top"><span class="date">2026.12</span><span class="ver">PWOSA ✅</span></div>
+      <h4>A 系统正式发布 · 全家桶开源</h4>
+      <p>6i 与 T 融合成全新架构：81,000 行、114 个类、AI 成为底座，四层加密作为七层的子类向下兼容。全套 12 个系统配套教程与一键安装器整理成仓库，以 MIT 协议公开。</p>
+    </div>
+  </div>
+  <div style="max-width:820px;margin:26px auto 0;padding:22px 26px;border-radius:14px;border:1px solid rgba(56,232,198,.35);background:linear-gradient(120deg,rgba(56,232,198,.08),rgba(91,140,255,.06));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div>
+      <div style="font-size:16px;font-weight:700">上面只是骨架，完整故事在另一页</div>
+      <div style="font-size:13px;color:var(--sub);margin-top:4px">156 段技术分析、每代真实改动与原话、源码规模增长、四条技术主线——两年血汗一次读完。</div>
+    </div>
+    <a class="btn btn-main" href="history.html" style="white-space:nowrap">查看最详细历史 →</a>
+  </div>
+</section>
+
+<section id="real" class="wrap">
+  <div class="sec-h">
+    <div class="kicker">Real Builds</div>
+    <h2>它真的被拿去做过东西</h2>
+    <p>终端里长什么样，以及两个落到实处的玩法</p>
+  </div>
+  <div class="duo">
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span class="mono">~/PWOS-Full/systems/PWOSA $ python PWOSA.py</span></div>
+      <pre><span class="g">════════════════════════════════════════</span>
+           <span class="b">PWOSA</span> · New Era / All-Platform
+<span class="g">════════════════════════════════════════</span>
+<span class="p">[SYS] 系统扩展中心（输入 ext 进入）</span>
+<span class="p">[A] PWOSA 联合中心（输入 a 进入）</span>
+────────────────────────────────────────
+ <span class="y"> 1.</span> 添加用户          <span class="y">11.</span> 系统更新
+ <span class="y"> 2.</span> 查看所有用户      <span class="y">12.</span> 密码管理
+ <span class="y"> 7.</span> 系统信息          <span class="y">13.</span> 防火墙设置
+ <span class="y"> 8.</span> 查看系统日志      <span class="y">15.</span> AI智能助手
+ <span class="y"> 9.</span> 数据导入/导出      <span class="y">16.</span> 命令行模式
+<span class="y">10.</span> 备份中心          <span class="y">19.</span> 用户文件管理
+────────────────────────────────────────
+<span class="g">[TIP]</span> 上下键选择，回车确认，也可直接输入数字
+<span class="g">[SYS]</span> 自动锁定已启用 · 长时间无操作需重新验证密码
+<span class="b">&gt;</span> <span class="g">ext</span>  <span class="dim"># 进入扩展中心</span></pre>
+    </div>
+    <div class="casebox">
+      <div class="case">
+        <h4>🛺 树莓派 5 + Pico + GPS 小车定位</h4>
+        <p>用 A 系统的 MCU JSON 桥接 Pico 采集 GPS（NMEA GGA/RMC 解析），实时回传坐标，在地图上画出小车轨迹。</p>
+        <div class="meta">硬件：Raspberry Pi 5 · RP Pico · GPS 模块 · 自定义串口协议</div>
+      </div>
+      <div class="case">
+        <h4>🗺️ 300㎡ 全屋坐标热力图</h4>
+        <p>6i + 30 个 GPS 节点覆盖整套房子，采集信号与位置点，生成全屋坐标与热力分布图。</p>
+        <div class="meta">规模：30 个节点 · 300㎡ · 坐标绘图与信号热力</div>
+      </div>
+      <div class="case">
+        <h4>📡 局域网主控 / 被控互传</h4>
+        <p>手机和运行端通过局域网互传文件，带 Token 校验、文件列表与 16MB 单文件上限，真机跑通。</p>
+        <div class="meta">HTTP 8765 · X-PWOS-Token · /v1/files/list|get|put</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start" class="wrap">
+  <div class="sec-h">
+    <div class="kicker">Quick Start</div>
+    <h2>30 秒跑起来</h2>
+    <p>三条命令，不用联网、不用配环境</p>
+  </div>
+  <div class="qs">
+    <div class="cmd"><code><span class="c"># 1. 拉取源码</span><br>git clone https://github.com/moyixi123-git/PWOS-Full.git &amp;&amp; cd PWOS-Full</code><button class="copy" data-copy="git clone https://github.com/moyixi123-git/PWOS-Full.git && cd PWOS-Full">复制</button></div>
+    <div class="cmd"><code><span class="c"># 2. 启动最新的 A 系统</span><br>python3 systems/PWOSA/PWOSA.py</code><button class="copy" data-copy="python3 systems/PWOSA/PWOSA.py">复制</button></div>
+    <div class="cmd"><code><span class="c"># 3. 手机 Termux 额外一步</span><br>pkg install python -y &amp;&amp; termux-setup-storage</code><button class="copy" data-copy="pkg install python -y && termux-setup-storage">复制</button></div>
+    <div class="note">想直接要安装包？去 <a style="color:var(--c1)" href="https://github.com/moyixi123-git/PWOS-Full/releases/tag/v4.5-pwosa" target="_blank">Releases</a> 下载 15MB 一键整合包（含 exe / msi / py），或运行在线安装器自动拉取最新文件。</div>
+  </div>
+</section>
+
+<section id="family" class="wrap">
+  <div class="sec-h">
+    <div class="kicker">The Family</div>
+    <h2>12 个系统，一条完整的脉络</h2>
+    <p>数字主线练深度，字母分支练场景，A 系统做融合</p>
+  </div>
+  <div class="fam">
+    <div class="f"><b>PWOS1</b><div class="l">2,743 行 · 无加密</div><div class="d">教学起点，12 个中文类骨架</div></div>
+    <div class="f"><b>PWOS2</b><div class="l">16,844 行 · PBKDF2</div><div class="d">46 个英文类，架构定型</div></div>
+    <div class="f"><b>PWOS3</b><div class="l">18,622 行 · 四层加密</div><div class="d">四层加密与脚本引擎诞生</div></div>
+    <div class="f"><b>PWOS4</b><div class="l">40,724 行 · 国际化</div><div class="d">双语切换、暗号恢复机制</div></div>
+    <div class="f"><b>PWOS5 / 5i</b><div class="l">49k 行 · 安全与 AI</div><div class="d">沙箱、安全启动、AI 强化</div></div>
+    <div class="f"><b>PWOS6 / 6i</b><div class="l">74k–80k 行 · 主线顶点</div><div class="d">七层加密 + 内存保护、扩展中心</div></div>
+    <div class="f"><b>PWOSE / F</b><div class="l">1.7k–3.3k 行 · 嵌入式</div><div class="d">WiFi、传感器、存储与备份</div></div>
+    <div class="f"><b>PWOST</b><div class="l">53,396 行 · 工具协作</div><div class="d">内网通讯、性能监控、工具库</div></div>
+    <div class="f hi" style="grid-column:span 2"><b>PWOSA ✅ 正式版</b><div class="l">81,547 行 · 114 个类 · 七层加密</div><div class="d">6i + T 融合，AI 驱动的全平台新架构，配套教程 / STD 库 / 五语言包齐全</div></div>
+  </div>
+</section>
+
+<section id="sponsor" class="wrap">
+  <div class="sponsor">
+    <h3>觉得有意思，就点个 Star 吧 ⭐</h3>
+    <p>如果它真的帮到了你，也欢迎用支付宝打赏支持后续维护。完全自愿，与任何功能无关，全部源码永久免费开源。</p>
+    <div class="qr"><img src="https://cdn.jsdelivr.net/gh/moyixi123-git/PWOS-Full@main/assets/alipay-qrcode.png" alt="支付宝收款码" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/moyixi123-git/PWOS-Full/main/assets/alipay-qrcode.png'"></div>
+    <p style="margin-top:16px;font-size:13px"><a style="color:var(--c1)" href="https://github.com/moyixi123-git/PWOS-Full" target="_blank">github.com/moyixi123-git/PWOS-Full ↗</a></p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>PWOS 全家桶 · 个人学习与教学性质的模拟系统，<a href="https://github.com/moyixi123-git/PWOS-Full" target="_blank">GitHub 仓库</a> · <a href="https://github.com/moyixi123-git/PWOS-Full/releases/tag/v4.5-pwosa" target="_blank">下载</a></div>
+  <div class="warn">它不是真正的操作系统。涉及网络、加密、硬件权限的功能请在隔离或可信环境中试用。</div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.getAttribute('data-copy');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1500)});
+    }else{
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+      b.textContent='已复制';setTimeout(function(){b.textContent='复制'},1500);
+    }
+  });
+});
+</script>
+</body>
+</html>
