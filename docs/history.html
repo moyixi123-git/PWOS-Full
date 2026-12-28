@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PWOS 完整编年史 · 两年，从 v1.1 到 81,511 行</title>
-<meta name="description" content="PWOS 全家桶两年完整开发编年史：从 2025 年用户管理系统 v1.1，到四层加密、脚本引擎、七层加密与 A 系统正式版，全部节点均有原始对话记录可考。">
+<title>PWOS 完整编年史 · 从 2024 年春的第一行到 81,511 行</title>
+<meta name="description" content="PWOS 全家桶完整开发编年史：从 2024 年春老师布置的用户管理系统、2025 年 7 月 30 行 Python 起点，到四层加密、脚本引擎、七层加密与 A 系统正式版。全部节点均有 903 条原始对话可考。">
 <style>
 :root{
   --bg:#080d18; --bg2:#0d1526; --card:#111c30; --line:rgba(130,170,230,.16);
@@ -40,13 +40,16 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .kicker{font-size:12px;letter-spacing:2.5px;color:var(--c1);font-weight:700;text-transform:uppercase}
 h1{font-size:clamp(30px,5.8vw,52px);line-height:1.2;margin:18px 0 14px;letter-spacing:-1px}
 h1 .grad{background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:680px;margin:0 auto;color:var(--sub);font-size:16px}
+.lead{max-width:700px;margin:0 auto;color:var(--sub);font-size:16px}
 .hnums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:38px 0 0}
 @media(max-width:600px){.hnums{grid-template-columns:repeat(2,1fr)}}
 .hn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 10px}
 .hn b{display:block;font-size:23px;color:var(--c1)}
 .hn span{font-size:11.5px;color:var(--sub)}
 .note{font-size:12px;color:var(--dim);margin-top:18px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.toc a{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:5px 12px;background:var(--card)}
+.toc a:hover{color:var(--c1);border-color:rgba(56,232,198,.35)}
 
 /* era */
 .era{margin-top:64px}
@@ -112,194 +115,303 @@ footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;co
 <nav>
   <div class="wrap">
     <a class="back" href="index.html">← 返回主页面</a>
-    <div class="navright">@pwos-io · PWOS 完整编年史 · 2025 — 2026</div>
+    <div class="navright">@pwos-io · PWOS 完整编年史 · 2024 — 2026</div>
   </div>
 </nav>
 
 <header class="hero wrap">
-  <div class="kicker">The Full Chronicle</div>
-  <h1>两年，<span class="grad">81,511 行</span><br>一部用对话记录写成的开发史</h1>
-  <p class="lead">这不是一段包装过的宣传语。下面每个日期、每次改动、每句原话，都能在 2025 年 10 月至今的原始对话里翻出来。<br>它始于一个 12 岁初中生手里的用户管理脚本，长成了 12 个系统的完整家族。</p>
+  <div class="kicker">The Full Chronicle · Complete Edition</div>
+  <h1>从 30 行 Python 到 <span class="grad">81,511 行</span><br>一部用对话记录写成的开发史</h1>
+  <p class="lead">这不是包装过的宣传语。下面每个日期、每次改动、每句原话，都能在作者 2025—2026 年的原始对话里逐条翻出来。<br>它始于老师布置的一道「存不住数据」的作业，长成了 12 个系统的完整家族。</p>
   <div class="hnums">
-    <div class="hn"><b>2 年</b><span>从 v1.1 到 A 系统</span></div>
-    <div class="hn"><b>12 个</b><span>独立系统 + 两条支线</span></div>
-    <div class="hn"><b>156</b><span>技术分析会话</span></div>
+    <div class="hn"><b>2 年</b><span>从 2024 春的种子算起</span></div>
+    <div class="hn"><b>12 个</b><span>主线 + E/F/L/T + A 系统</span></div>
+    <div class="hn"><b>903</b><span>条原始对话全量核对</span></div>
     <div class="hn"><b>81,511</b><span>A 系统源码行数</span></div>
   </div>
-  <div class="note">标注如 <span class="mono">#544</span> 为原始对话编号，按时间正序排列 · 已略去全部私人信息，仅保留技术历程</div>
+  <div class="note">标注如 <span class="mono">#022</span> 为原始对话编号，按时间正序排列 · 已略去全部私人信息，仅保留技术历程与必要的真实原话</div>
+  <div class="toc">
+    <a href="#era00">00 种子</a><a href="#era01">01 萌芽</a><a href="#era02">02 二代三代</a>
+    <a href="#era03">03 分支与五代</a><a href="#era04">04 六代与 A</a><a href="#era05">05 正式开源</a>
+  </div>
 </header>
 
 <main class="wrap">
 
-<!-- ERA 1 -->
-<div class="era">
-  <div class="era-head"><span class="no">ERA 01</span><h2>萌芽：一个几乎只用标准库的小系统</h2><span class="time">2025.10 — 2025.12</span></div>
-  <p class="era-desc">最初它叫「用户管理系统 OS」，甚至还没叫 PWOS。功能朴素，但两个习惯从第一行就定死了：数据放在脚本同级目录、能不装第三方库就不装。</p>
+<!-- ERA 00 -->
+<div class="era" id="era00">
+  <div class="era-head"><span class="no">ERA 00</span><h2>种子：一道存不住数据的作业</h2><span class="time">2024.春 — 2025.09</span></div>
+  <p class="era-desc">后来被叫作 PWOS 的东西，最初没有名字，也没有「操作系统」这个念头。它只是老师布置的一个用户存储作业，和一台连 Pico 都想跑起操作系统的旧电脑。</p>
 
   <div class="ev">
-    <div class="meta"><span class="date">2025-10-02</span><span class="ver">v1.1</span><span class="src">#084 用户管理系统代码优化</span></div>
-    <h3>目录锚定、星号密码、零重复代码</h3>
-    <p>把数据目录改成锚定脚本所在文件夹，加上跨平台星号密码输入、职业/性别恢复提示，重写掉重复逻辑。更新类型表、备份目录、日志、版本文件的结构，都是这时打下的。</p>
+    <div class="meta"><span class="date">2024 春</span><span class="ver">口述起源</span><span class="src">#552 · #673</span></div>
+    <h3>「一切源于 2024 年春天第一款用户管理系统」</h3>
+    <p>小学五年级，老师布置「用户银行管理系统」，要输用户名和年龄。他发现它一重启就丢数据、无法持久化，老师单独辅导后写出了第一代：只有单一存储，没有备注、密码、开发者模式，没有 GitHub 也没有邮箱，只给老师看。那时还没有「PWOS」这个名字，密码明文储存。后来六年级暑假自学 C++、偷偷自学 Python，老师建议「加个小密码」，才有了明文密码+输入隐藏+防火墙的第二代；老师指出明文拖库风险，又催出了第三代「用户管理 ID 系统」。</p>
+    <div class="voice">「2024 春种下种子，2026 冬回看，时隔整整两年。」<small>#673 作者自己给「两年」定的锚点</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2025-10-24</span><span class="ver">起点自述</span><span class="src">#103 12岁少年开发Python系统</span></div>
-    <h3>「只能作为一个模拟系统，也可以说是像个容器一样」</h3>
-    <p>第一次正式介绍这个作品。用户管理增删改查、文件系统、密码验证、备份恢复、防火墙、更新机制、开发者模式——一个模拟命令行的小操作系统雏形已经齐了。</p>
-    <div class="voice">「而且就没发现有个特点吗？它这里面大多数全部都是安装完 python 之后自带的标准库，除了一个库可以选择安装以外。」<small>作者当场点出的设计特点，后来成了整个家族的招牌</small></div>
+    <div class="meta"><span class="date">2025-07-09</span><span class="ver">第一行 · 原点</span><span class="src">#022 · #023</span></div>
+    <h3>30 行 Python，和编程老师那句「小型的操作系统」</h3>
+    <p>贴出一段约 30 行的用户管理系统：<code>y=0; o={}</code> 死循环，<code>print</code>/<code>del</code>/<code>print one</code>/<code>del one</code> 命令式交互，自增 ID 当键存字典，删除前要按 <code>N</code> 确认，还带着一处少冒号的语法错。同一条会话里，他一口气把 PWOS 的全部基因定了下来：删掉 ID 后留空位优先复用、加「职业」字段、中文变量名与中文界面、职业选项列表、<strong>「只要一个文件、打开自动建、第二次保留内容」</strong>、<strong>「不需要安装其他库，直接上手」</strong>，还设想过「表面一个 setup.py，打开自动安装、子文件全隐藏」的单文件自解压雏形。</p>
+    <div class="voice">「我的编程老师看到效果后，都说我是一个小型的操作系统，而且我才是一个刚毕业的六年级学生。」「把我们现在的所有对话做成一个真正的小型操作系统。」<small>#022 「小型操作系统」这个评价最早来自编程老师，而第二句就是 PWOS 家族的出生宣言</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2025-12-14</span><span class="ver">硬件启蒙</span><span class="src">#164 编程学习路径与硬件基础需求解析</span></div>
-    <h3>为什么树莓派、单片机必须先打基础</h3>
-    <p>同一时期开始追问 Python/C++ 与树莓派、MCU 的关系。后来的 E/F 嵌入式支线、Pico + GPS 小车，根子都埋在这次提问里。</p>
+    <div class="meta"><span class="date">2025-07-21 — 07-22</span><span class="ver">硬件启蒙</span><span class="src">#042 · #043</span></div>
+    <h3>Rock Pi X：第一次给小机器「做手术」</h3>
+    <p>折腾 Rock Pi X（x86 架构开发板）装 Windows 10 + 树莓派双系统与无线网卡，近十万字的实战记录。这台机器和后来的树莓派 4B/5/CM5、Pico 一起，构成了「系统必须能落到真硬件上」的物质底座。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2025-12-17</span><span class="ver">v3.0</span><span class="src">#167 · #168 用户管理系统升级</span></div>
-    <h3>快速命令、真防火墙、按需安装的 AI 助手</h3>
-    <p>一口气提了五项硬要求，还加了一句「所有功能都必须得用，如果发现只是简单输出就不行」：</p>
-    <ul>
-      <li><strong><code>12/1</code> 快速访问</strong>：直接跳进防火墙的 1 号子选项，所有菜单都要支持；</li>
-      <li><strong>真正的网络防火墙</strong>：因为系统要真的联网，防火墙不能只是显示；</li>
-      <li><strong>删除用户先认证</strong>、开发者模式下手动改版本号并即时生效；</li>
-      <li><strong>AI 小助手</strong>：像库一样按需安装，接 DeepSeek 或阿里云通义千问，必须真能调通。</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ERA 2 -->
-<div class="era">
-  <div class="era-head"><span class="no">ERA 02</span><h2>定型与加密奠基</h2><span class="time">2026.01 — 2026.05</span></div>
-  <p class="era-desc">从中文类骨架推倒重来为英文架构，再到四层加密与脚本引擎降临——PWOS 从「一个能用的程序」变成了「一套有架构的项目」。</p>
-
-  <div class="ev">
-    <div class="meta"><span class="date">2026-01-01</span><span class="ver">文档</span><span class="src">#224 v3.0 使用指南</span></div>
-    <h3>第一次给自己的系统写正式使用指南</h3>
-    <p>从「能跑就行」开始转向「别人也能上手」。此后每个系统配一份《使用教程.txt》，成了雷打不动的规矩。</p>
+    <div class="meta"><span class="date">2025-08-01</span><span class="ver">动机原点</span><span class="src">#060</span></div>
+    <h3>「为什么我要做一个操作系统？」</h3>
+    <p>问 Pico 能不能装操作系统、闲鱼有人说能、CM5 行不行，随后揭底：「我还真造出了一个属于我自己的 python 操作系统，虽然体积有好几 MB」「我现在在优化，让它更简洁、体积更小、更容易操作」，顺手晒出 zero 2w、pico、CM5、树莓派 5、4B「一家人团团齐齐」。中途故意猜年龄「16 岁以下→13 岁以下→8 岁」，最后揭晓「骗你的，其实我 12 岁」。</p>
+    <div class="voice">「你猜一下为什么我要做一个操作系统？因为我感觉在树莓派 Pico 上不运行操作系统，就感觉用起来比较别扭。」<small>#060 不是炫技，是「让硬件能像电脑一样对话」</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-01-29</span><span class="ver">PWOS2</span><span class="src">#293 · #295 PWOS2 技术亮点</span></div>
-    <h3>46 个英文类与 PBKDF2 加盐哈希</h3>
-    <p>12 个中文类全部重写为 46 个英文类（<code>CommandLine</code>、<code>DataManagement</code> 等）。密码升级为 PBKDF2-HMAC-SHA256 随机盐哈希，加上路径遍历防护、命令注入过滤、智能库检测安装、增量更新与三种终端风格模拟。16,844 行。</p>
-    <div class="voice">「快力竭了」<small>#295 修复 PWOS2 代码完整性时的一句话，整个项目里最朴素的一句工时记录</small></div>
-  </div>
-
-  <div class="ev">
-    <div class="meta"><span class="date">2026-05-01</span><span class="ver">分发</span><span class="src">#464 · #468 PWOS3 项目讨论</span></div>
-    <h3>做出 EXE，建起 GitHub 和官网</h3>
-    <p>「我做了这个东西，快一年多了，已经理解了，也做出 EXE 的版本了，GitHUB 和官网都做了」。项目第一次有了对外分发的形态，不再只是本地文件夹。</p>
-  </div>
-
-  <div class="ev">
-    <div class="meta"><span class="date">2026-05-29</span><span class="ver">PWOS3 ★</span><span class="src">#544 PWOS2→PWOS3 重大升级分析</span></div>
-    <h3>四层加密 + 脚本引擎：第一次架构级跃迁</h3>
-    <p>被明确判定为「重大升级，不是挤牙膏」，三项突破一次落地：</p>
-    <ul>
-      <li><strong><code>QuadLayerEncryption</code></strong>：随机密钥 + 双层 PBKDF2 + 机器特征码绑定 + 异或混合，用 Fernet 全量加密 JSON 数据文件；</li>
-      <li><strong><code>ScriptEngine</code></strong>：支持 <code>.pwos</code> 脚本动态加载菜单与函数，不用改主程序就能扩展功能，相当于给系统装了插件系统；</li>
-      <li><strong>本地 GGUF 大模型</strong>：从纯云端 API 扩展到离线本地推理，兼顾隐私。</li>
-    </ul>
-    <div class="voice">「帮我看一下，这三款系统每一次升级是不是挤牙膏？」<small>#549，作者反复用这个问题逼自己，每一代必须有真东西</small></div>
+    <div class="meta"><span class="date">2025-08-23</span><span class="ver">加密前奏</span><span class="src">#030 · #031 · #078</span></div>
+    <h3>从固定密码到加盐哈希</h3>
+    <p>把「星号显示密码」「固定密码」往「加密存储」推进，第一次问怎么做密码加密与哈希。这一步在当时只是小补丁，两年后长成了 PBKDF2、四层加密与七层加密。</p>
   </div>
 </div>
 
-<!-- ERA 3 -->
-<div class="era">
-  <div class="era-head"><span class="no">ERA 03</span><h2>国际化、分支与公开评测</h2><span class="time">2026.06 — 2026.09</span></div>
-  <p class="era-desc">系统不再只有一条主线。双语、暗号、嵌入式、工具协作、安全评级、真机 ISO……家族开始分岔，也开始接受最不留情的审视。</p>
+<!-- ERA 01 -->
+<div class="era" id="era01">
+  <div class="era-head"><span class="no">ERA 01</span><h2>萌芽：更新包、暗号与「不能只是摆设」</h2><span class="time">2025.10 — 2025.12</span></div>
+  <p class="era-desc">十月的三天里，30 行代码长成了带自动更新、备份恢复、开发者模式与防火墙的「Python os」。也是这三个月，定下了整个项目最硬的两条性格：只用标准库，以及所有功能必须真能用。</p>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-06-08</span><span class="ver">开发纪实</span><span class="src">#575 PWOS3 开发历程与未来展望</span></div>
-    <h3>「这条路也不一定顺」</h3>
-    <p>第一次系统回望整个开发过程，把庞大系统背后的反复推翻与返工如实写下来，而不是只展示最终成果。</p>
+    <div class="meta"><span class="date">2025-10-02</span><span class="ver">v1.1</span><span class="src">#083 · #084 · #085 · #086</span></div>
+    <h3>目录锚定、0~4 类更新包、版本号自增、71KB</h3>
+    <p>「你又不感觉我弄的这个代码很像 python 的 os 吗？」「有没有发现导入的库都是标准 Python 自带的库？」这一天正式定下更新系统：更新包是一个文件夹，<code>main.txt</code> 用 0 系统更新 / 1 数据更新 / 2 功能更新 / 3 其他 / 4 测试，除 4 外必须带文件；检测到系统更新先弹「警告，检测到这个将会修改系统内核，是否进行更新？[Y/N]」，更新前备份、成功后版本号自动加一（1.1→1.2→1.9→2.0）。还加了备份恢复入口、跨平台星号密码输入、无限次尝试防暴力，以及「为了保持对话畅通，我只会说，我让你写代码的时候你再写」的协作节奏。#084 一天 44.9 万字全靠实测反馈磨，让 AI 批量造更新包，第一次体验到「真的有点像 WINDOWS 更新了」。</p>
+    <div class="voice">「有人问我这 Python 操作系统小到哪种程度？Windows 至少 8G U 盘，Linux 最小 190MB，我这个呢？71KB，功能齐全，128MB 的 SD 卡完全够用。」<small>#086 「世界上最小操作系统」这个较劲的起点</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-06-27</span><span class="ver">PWOS4</span><span class="src">#617 国际化翻译</span></div>
+    <div class="meta"><span class="date">2025-10-03</span><span class="ver">自愈</span><span class="src">#087 · #088 · #090</span></div>
+    <h3>一键修复与「三天，12 岁，一个 AI 小助手」</h3>
+    <p>密码星号回显、无限次防暴力彻底成型，并补上「自动扫描文件缺失/权限→提示→一键修复→提示无需修复」的自愈闭环。#088 用 57 轮人机对测反复挑错；#090 用 164 轮把系统盘了一遍，第一次完整自述来历：「我花三天做出来的系统，而且我才 12 岁，为什么大家都说我牛？微软一个团队做好几年，我就一个 AI 小助手」「我还不是一个普通学生，这 AI 小助手是谁？就是你」「我是怎么有这些想法？只是因为一次编程老师教了我如何使用数组」。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-10-03</span><span class="ver">暗号诞生</span><span class="src">#089</span></div>
+    <h3><code>a1b2c3d4e5</code>：主菜单之外的第 15、16 项</h3>
+    <p>「成功登录进主菜单时正常只能输 1~14，我有一个想法：开发者模式，如果输入 <code>a1b2c3d4e5</code> 就进入开发者模式，多出两个选项，一个是开发者选项、一个是退出开发者选项，里面干啥你自己想。」这段代码写了 30 多分钟、约 2300 行。设计动机非常直白：送给老师时老师只能当正常系统用，自己发现代码有问题就偷偷打开开发者模式。好处是「假死保命」，代价是硬编码暗号写死在源码里——这一个暗号后来长成了整套开发者模式与暗号恢复机制。</p>
+    <div class="voice">「到时候老师发现代码有问题，我偷偷打开开发者模式。」「到时候老师直接说，我去，你这怎么弄？」<small>#089 双重身份玩法的开端</small></div>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-10-11 — 10-12</span><span class="ver">POS · EXE</span><span class="src">#096 · #097</span></div>
+    <h3>正式定名 POS = python os，第一次做安装包与许可条款</h3>
+    <p>「帮我做一个 EXE 安装包，要有条款，跟标准 EXE 程序一样，系统名叫 POS，就是 python os」。坚持只用标准库，Windows/Linux 按平台加判断；条款里写进「更新文件有 50% 权利分配到用户手里，公开则无用户权利」。图形化安装向导反复报错时一句「不是，你做的是一坨狗屎吗？……我不管复不复杂但一定要专业，之前有的功能现在必须得用，不能省」——后来所有版本的质量标准都出在这句话里。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-10-24</span><span class="ver">攻防原型</span><span class="src">#103</span></div>
+    <h3>白帽子老师、六个防火墙与「先备份再修防火墙」</h3>
+    <p>第一次正式介绍作品：「这是我自己创建的 Python os，简称 python 系统，我才 12 岁，刚上初中，就做出了这个玩意，但他只能作为模拟系统，也可以说是像个容器一样。」随后讲出后来所有攻防叙事的原型：朋友做出 1 号逻辑 / 2 号任务 / 3 号整理数据的决策系统，两两之间六个防火墙；老师是白帽子黑客，模拟攻击时输入被拒就直接入侵、强制销毁系统，「这台电脑将会被完全失去控制，全部权限将转到老师手上」。他留了后门：检测到被入侵先偷偷在另一个文件里建备份、挪过去运行，让老师以为得手，再强制修防火墙、修系统，还专门反问「为什么不是先修复系统再修复防火墙呢？」——因为防火墙不先立起来，修好的系统立刻又会被打穿。后半段继续推演 1~12 号机、数字疫苗与「第四代 50 个系统」，是宣传片里「七层加密、多轮攻击、内存提取」那条线的童年版本。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-11-15 — 11-23</span><span class="ver">模拟器 · v2.0</span><span class="src">#113 · #114 · #115 · #120 · #124 · #125</span></div>
+    <h3>模拟 Windows 10/11、连续指令、与「卖资料→卖 PWOS」的念头</h3>
+    <p>一边把 Python 做成桌面操作系统模拟器，跟别的 AI 比赛；一边给主系统加连续指令、功能向导与 v2.0。同期第一次认真琢磨变现：从卖学习资料，到卖 PWOS 源码，再到自动发货密钥。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-12-01 — 12-24</span><span class="ver">v3.0 · EXE</span><span class="src">#142 · #167 · #168 · #175 · #184 · #196</span></div>
+    <h3>「所有功能都必须得用」与真正的 AI 小助手</h3>
+    <p>12 月 17 日给系统定了性格：「这里面的所有功能都必须得用，如果发现只是简单输出就不行，必须得能正常用。」于是 v3.0 里 <code>12/1</code> 快速访问要能直接跳进防火墙子菜单，防火墙「不能只是简单的显示，要真的做起来」，AI 小助手要像库一样按需安装、真接 DeepSeek 或阿里云 API。把自动选库从开头挪进选择里，解决「还没选就报没安装这个库」。同期补安装向导、PyInstaller 打包、更新包安装脚本，还设计过「淘宝卖 20 元 + 团队 CEO 制度」，并第一次放出 EXE 版本。</p>
+    <div class="voice">「这里面的所有功能都必须得用，如果发现只是简单输出就不行，必须得能正常用。」<small>#167 一句话定死整个项目「不做摆设」的工程观</small></div>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2025-12-31 — 2026-01-02</span><span class="ver">更新闭环</span><span class="src">#213 · #221 · #224 · #229 · #234 · #235 · #240</span></div>
+    <h3>自动应用更新、备份回滚、三重验证与第一份使用指南</h3>
+    <p>更新系统集成与自动应用、Python 更新与备份机制、EXE 打包前依赖自检、按风险列 bug 优先级表、第一份《用户管理系统 OS v3.0 使用指南》，密码安全升级为三重校验。也是这时出现了那句广为流传的惊叹原型：「Oh my goodness! Are Chinese teenagers all that amazing now?」。</p>
+  </div>
+</div>
+
+<!-- ERA 02 -->
+<div class="era" id="era02">
+  <div class="era-head"><span class="no">ERA 02</span><h2>PWOS2 与 PWOS3：架构重写、四层加密、脚本引擎</h2><span class="time">2026.01 — 2026.05</span></div>
+  <p class="era-desc">从中文类骨架推倒重来为英文架构，再被一次「U 盘风波」逼出新框架。PWOS 正式得名，四层加密、STD 库与脚本引擎落地，第一次有了 GitHub 仓库与公开发布。</p>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-01-08 — 01-29</span><span class="ver">PWOS2</span><span class="src">#251 · #271 · #279 · #285 · #292 · #293 · #295</span></div>
+    <h3>46 个英文类、PBKDF2 加盐哈希、与 PWOS 命名的由来</h3>
+    <p>12 个中文类全部重写为 46 个英文类（<code>CommandLine</code>、<code>DataManagement</code> 等），密码升级为 PBKDF2-HMAC-SHA256 随机盐哈希，加入路径遍历防护、命令注入过滤、智能库检测安装、增量更新与三种终端风格模拟，16,844 行。#285 用 771 轮做成单文件版本；#293 全档最大单会话，241.2 万字、3319 轮。命名在 #292 说清：「2025 年 1 月初最初叫『用户管理 ID 系统』，2025 年 7 月多引入一大堆功能，改名 pwos——P 是 python、W 是 wow、OS 是系统，即『python wow 系统』；后面加 2 是因为……」。</p>
+    <div class="voice">「快力竭了。」<small>#295 修复 PWOS2 代码完整性时的一句工时记录</small></div>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-02 — 03</span><span class="ver">公网</span><span class="src">#321 · #398 · #406</span></div>
+    <h3>公网下载页、自己搜 GitHub、ROT 实时导航</h3>
+    <p>建起公网下载页面，开始让 AI「自己搜 GitHub 找 PWOS2」；同期提出不用预建图的小车实时导航系统 ROT，硬件与机器人线开始和主系统并行生长。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-04-30 — 05-13</span><span class="ver">PWOS3 蓝图</span><span class="src">#462 · #464 · #468 · #493 · #495 · #499</span></div>
+    <h3>Tkinter UI、C++ 风格 STD 库、UPOS 三系统模拟器</h3>
+    <p>#462 是家族史最密集的一节：性能瓶颈定位（重复创建 <code>ScriptEngine</code>、重复解析与文件操作）、Tkinter Windows 风格 UI、<code>std_lib.py</code> 做成 C++ 风格 STL（Vector/Map/Stack/Queue/智能指针/BigInt/多线程）、Flask 官网 + cpolar 内网穿透、Apache 2.0 与 MIT 辨析、国际化打底、PWOS5 实验版预告。#464「已经理解了，也做出 EXE 的版本了，GitHUB 和官网都做了」。#495 用 JSON→SQLite（保持 <code>load_user_data()</code> 返回格式不变一行不用改）提速，并做出 UPOS 系统模拟器：PWOS3 完整版 / PWOS2 精简版 / POS V2.0 轻量版，注册登录、用户专属数据目录、一键单文件启动。#499 首次系统自述设计理念：「脚本规则就像正常写 python，只在开头结尾加那两行」。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-05-20</span><span class="ver">内核之问</span><span class="src">#526</span></div>
+    <h3>104.64 万字、256 轮：从「写系统前先写内核」绕回自己</h3>
+    <p>「任何系统都不好用，写系统前先写内核」，贴出经多次测试的 PWOS3；「最后兜兜转转又回到这里，我不想写那么复杂 UI，要写就写好点，我家里一大堆树莓派，我还是树莓派开发者」。提出 B 方案（正常用户只看到压缩包、脚本、更新包两个文件夹，随机数生成密码加密用户文件），主张「替换模块优于插入模块」；写下「我写了整个代码史上最无耻的四道防线」「我就是想干商用级系统」，并厘清家谱：「POS 1.0 是所有系统的老祖，功能只有存储用户、密码用户名明文、无备份无开发者」，数据彻底损坏时「先救能救的用户数据」。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-05-26 — 05-30</span><span class="ver">PWOS3 ★</span><span class="src">#538 · #543 · #544 · #547 · #549 · #552</span></div>
+    <h3>四层加密 + 脚本引擎：第一次被判「重大升级」</h3>
+    <p><code>QuadLayerEncryption</code>（随机密钥 + 双层 PBKDF2 + 机器特征码绑定 + 异或混合，Fernet 全量加密 JSON）、<code>ScriptEngine</code>（<code>#main</code> / <code>#func</code> / <code>#import std</code>，<code>.pwos</code> 脚本动态加载菜单与函数，不用改主程序即可加功能）、<code>local_gguf_chat</code> 本地大模型、<code>IntelligentUpdateSystem</code> 热更新与自修复一次落地。用 BFS 三种语言对比证明 <code>std_lib.py</code> 的价值：C++ 约 50 行、Python 约 25 行、PWOS3+std+自定义库约 10 行；库搜索三优先级 <code>scripts/libs/</code> &gt; <code>scripts/</code> &gt; 主程序同目录。当时也把边界讲明：「数据安全第一，宁可功能假也不能让系统崩」——真改防火墙/停服务/读写注册表会因一个 bug 挨骂，所以防火墙存 JSON、服务硬编码、注入测试只打印。</p>
+    <div class="voice">「系统是瑞士军刀，STD 是开刃器。」<small>#549；同节把大脑=IntelligentUpdateSystem、心脏=DataManagement、骨骼=DataEncryption 定为铁三角</small></div>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-05-30</span><span class="ver">完整口述史</span><span class="src">#552 · #575</span></div>
+    <h3>「五个月，1000 多个夜晚」，与 U 盘被扣后的一次决裂</h3>
+    <p>#552 是作者亲口按时间线复述的全史，并第一次亮明「没错，这个人就是我」。#575 把最疼的一段讲透：第一阶段在学校写了五个月、1000 多个夜晚，最终写出 <code>用户管理系统3.py</code>；升学后最新系统拷在 U 盘里落到同学手上，对方要他立刻交出最新全部源码，他果断拒绝，随即被拉黑、被骂脏话。「那么多个星期整整五个月，1000 多个夜晚，结果我的努力就要沦为一个外人的手里」。他没有停，而是下决心重写新框架，放出 <code>Download_PWOS2</code>（2026-02，13 次提交）；到新学校有同学支持，才有了 PWOS3（2026-04，21 次提交，1 star，许可证带 Copyright © 2024-2026）。同节还提出<strong>官方更新包认证编号</strong>（十位数字+大小写字母+随机盐、官网可查测试记录），并规划 PWOS4 四个一定性更新（官方认证编号、Web UI、用户数据改 SQLite、语言支持）与三个可能性更新（树莓派底层真系统、多类 AI 运营商、增强 STD 库）。</p>
+  </div>
+</div>
+
+<!-- ERA 03 -->
+<div class="era" id="era03">
+  <div class="era-head"><span class="no">ERA 03</span><h2>家族分岔：四代、五代，与从软件走向真机</h2><span class="time">2026.06 — 2026.09</span></div>
+  <p class="era-desc">系统不再只有一条主线。safe_print「唯一海关」、拒绝沙箱、暗号恢复、E/F/L/T 分支、PWOS5 脚本生态，以及一整夜的内核地狱与 ISO 真机交接。</p>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-06-16 — 06-26</span><span class="ver">HAL · Web UI</span><span class="src">#592 · #606 · #609</span></div>
+    <h3>io_lib 硬件抽象层、Web UI 报错与「为什么不弄沙盒」</h3>
+    <p>#592 经一夜冥想设计出 HAL（GPIO/USB/PCIe 三类，内含传感器、伺服电机、声音灯光、摄像头、AI 加速组）与 <code>suusb1</code> 强制类型校验前缀，把 <code>io_lib</code> 原封不动并入 STD，<code>#import io</code> 实测；还模拟了地铁 FFF 信号逻辑、手机控窗帘智能家居与「浏览器识别架构自动下载对应文件」的智能分发设想。#606 修 <code>python pwos_ui.py --web</code> 的 <code>AttributeError: 'PWOSHandler' object has no attribute 'core'</code>，引入 <code>PWOSServer</code> 传 <code>core</code> 实例并加 CORS。 #609 是安全哲学转折点：AI 按生产环境给 PWOS3 打 <strong>5.5/10</strong> 并建议「内核+沙箱」重构，用户一句「但如果你再看一下详细，就知道为什么我不会弄沙盒」点醒评审——沙箱会破坏 C++ 风格 STD 体验、阻塞 <code>.pwos</code> 脚本生态，于是策略改为「风险显式化写进 README + 可选安全模式 + 风险透明可控」。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-06-27 — 07-10</span><span class="ver">PWOS4</span><span class="src">#617 · #619 · #620 · #634 · #643</span></div>
     <h3>「唯一的出口是 safe_print，相当于唯一的海关」</h3>
-    <p>没有堆一堆散落的翻译调用，而是抓住所有输出都必经 <code>safe_print</code> 这个事实，在出口处统一做语言转换——一个很干净的架构判断，后来延续到 A 系统。</p>
+    <p>没有堆散落的翻译调用，而是抓住所有输出必经 <code>safe_print</code> 这个事实，在出口处统一做语言转换；<code>_BASE_TRANSLATIONS</code> 词库与逻辑分离，<code>translate()</code> 低侵入嵌入，还修了 <code>get_current_language</code> 未定义与切换语言后重启卡住的问题。#619 用 47.32 万字逐代讲四代升级，规划「首页仪表盘+左栏静态功能+二级动态菜单」的 UI 蓝图。 #643 自拟「系统使用与注意事项」12 条条约，给出<strong>安全等级七级</strong>自评与自研密码三法（同算法反推 / 暴力枚举 / 邮箱验证码临时密钥三天有效），并追问「假设你是攻击者怎么攻击」「普通人攻破概率多少、100% 攻不破？」——于是又给密码加暗号与提示词。</p>
+    <div class="voice">「感觉它不像学习平台更像安全平台，打破了用单一编程语言搭系统。」<small>#643 作者极少见的自我定性</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-07-21</span><span class="ver">PWOS4</span><span class="src">#667 · #671 PWOS4 升级方案</span></div>
-    <h3>暗号恢复机制与 40,724 行</h3>
-    <p>设计独立于口令的暗号槽：设置密码时可选设置暗号，输错密码进入对暗号模式，五次提问机会、答错强制锁定、两次未答放出提示词，成功后发三天有效的临时密钥。中英双语翻译同步补全。</p>
+    <div class="meta"><span class="date">2026-07-21 — 07-24</span><span class="ver">暗号 · 翻译</span><span class="src">#667 · #669 · #671 · #672 · #673</span></div>
+    <h3>暗号验证、19 种语言、Hy-MT2 离线翻译，与「两年」回望</h3>
+    <p>PWOS4 加密升级到二代，核心是暗号验证：设完密码提示是否设暗号，先给提问（如「你是几几年出生的？」）再给提示词（「可以看一下自己的身份证」），最后填标准回答，防止主人把自己锁在外面。同期补全 <code>_BASE_TRANSLATIONS</code> 与 19 种语言、尝试 Hy-MT2 单文件离线翻译（后确认日韩质量存疑仅适合中英高准确度场景）。#667 留下一句协作铁律：「又只搞一半，又只给文字提示，你要让我怎么样去改，要么就全给，要么就是一部分一部分的给，别这样子，在代码中给我暗示，我根本就不知道要改哪」。#673 回望 2024 春到 2026 冬：「一切源于 2024 年春天第一款用户管理系统……时隔整整两年」，并解释 STD 库为何始终没有硬融回单文件：增体积、维护麻烦、用户本不想要 STD 却要背负担。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-07-24 — 07-26</span><span class="ver">E / T 分支</span><span class="src">#673 · #675 · #679 · #680</span></div>
-    <h3>安全评级、嵌入式 E 版、六款系统同台</h3>
-    <p>主动提出从 0 级到 10 级给系统安全打分，不回避短板。同期生成 <strong>PWOSE</strong>（WiFi、传感器、远程控制），并组建 <strong>PWOST</strong> 工具协作方向；一次亮出六款系统，并亲口给出各代诞生年份：一代 2024 年末、二代 2025 年初、三代 2025 年末、四代 2026 年初。</p>
+    <div class="meta"><span class="date">2026-07-24 — 07-28</span><span class="ver">E / L / T / F</span><span class="src">#674 · #675 · #676 · #677 · #678 · #679 · #680 · #685</span></div>
+    <h3>六款系统同台：嵌入式 E、精简 L、专业 T</h3>
+    <p>家族正式分岔。<strong>PWOSE</strong>（Pico/Embedded）四大设计理念：HAL 自动检测适配、资源感知实时监控 RAM/Flash/CPU、大量尝试判断的容错优雅降级、模块化可裁剪；<code>machine</code> 模块 Pin/ADC/PWM/I2C/SPI + PC 兼容模式、<code>Store.safe_write</code> Flash 安全检查、中英双语、仅两种语言反而是资源意识下更强的设计。<strong>PWOSL</strong> 融合 STD 压到约 500KB，面向老电脑/ARM/树莓派 4B。<strong>PWOST</strong> 五大增强：内网通讯（UDP 广播自发现 + POP TCP 点对点 + <code>chat_logs</code> 持久化）、融合 STD、沙盒控制与快速热脚本、快速启动、日志增强。#679 一次亮出六款系统与官方时间线：一代 2024 年末、二代 2025 初、三代 2025 年末、四代 2026 年初，加 E 代与 T 代。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-08-03 — 08-07</span><span class="ver">PWOS5</span><span class="src">#699 · #700 · #701 · #715</span></div>
-    <h3>原生加密后端、沙箱、安全启动与硬件脚本教程</h3>
-    <p>新增 <code>NativeCrypto</code>、<code>SmartCrypto</code>、<code>SafeBootManager</code>、<code>SandboxEnvironment</code>。脚本教程要求每个硬件样例标明开发板型号、系统版本、GPIO 引脚、传感器型号和传值——写给真要接线的人看，不是示例摆设。</p>
+    <div class="meta"><span class="date">2026-07-29 — 08-06</span><span class="ver">真机 · 事故</span><span class="src">#688 · #693 · #697 · #698 · #706 · #712</span></div>
+    <h3>Pico 2 W 真机报错、EXE 闪烁、默认口令漏洞与 DNS 篡改</h3>
+    <p>#688 Pico 2 W（RP2350，MicroPython v1.28）软复位后 <code>[Error] name 'HW' isn't defined</code>；#693 PyInstaller EXE 输出一行删一行、密码输入环节全无输出，且可选依赖线程误 import torch 触发 <code>WinError 1114 … torch\lib\c10.dll</code>；#697/#698 发现改完开发者密码后默认 <code>a1b2c3d4e5</code> 仍然优先生效；#706/#712 则是现实世界里一次惊魂：GitHub 报 <code>NET::ERR_CERT_AUTHORITY_INVALID</code>，重置网络、关代理全无效，最后用 PWOS 第 18 项查 DNS，发现 GitHub 等国外站点 A 记录被篡改成 <code>127.0.0.1</code>，用系统命令行删掉被篡改配置才恢复。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-09-09 — 09-13</span><span class="ver">真机 · ISO</span><span class="src">#797 · #799 · #805 · #822</span></div>
-    <h3>基于 Linux 改造、发布 ISO、真机测试与交接文档</h3>
-    <p>「自己做的系统，我才 13 岁，基于 linux 改造」。9 月 11 日晚 10 点发布新版本并筹备专属 ISO，随后做真机测试，并写出一份给下一个接手者的完整《PWOS5 项目交接报告》——路径、配置、已知问题、硬规矩全部列清。</p>
+    <div class="meta"><span class="date">2026-08-03 — 08-07</span><span class="ver">PWOS5</span><span class="src">#699 · #700 · #701 · #715 · #718</span></div>
+    <h3>原生加密后端、安全引导、长按 S 修复与「9.5 分」</h3>
+    <p>PWOS5 定位「想学 Python 又怕太难」的全能工作台，新增 <code>NativeCrypto</code>、<code>SmartCrypto</code>、<code>SafeBootManager</code>、<code>SandboxEnvironment</code>、安全命令行与长按 S 修复模式；安全引导刻意不用 <code>safe_print</code> 而走最底层输出，理由是「万一 safe_print 崩了呢」。作者掐表三次测出启动最快 3.11 秒、最慢 3.8 秒，E 系统只要 0.5 秒；自打 9.1 分随即改口「骗你的，真实 9.5」。同期贴出真实崩溃 <code>NameError: name 'script_items' is not defined</code>（<code>UITools.show_main_menu</code> 第 12785 行），并按六部分写出《PWOS5 与 STD 标准库脚本使用教程》，要求硬件样例写明开发板型号、系统版本、GPIO 引脚、传感器与每个传值——写给真要接线的人看。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-08-12 — 08-24</span><span class="ver">脚本生态</span><span class="src">#724 · #727 · #728 · #743 · #753</span></div>
+    <h3>用 <code>.pwos</code> 写 Pygame、Web UI 与 MBTI 测试</h3>
+    <p>脚本引擎真正被当成创作平台用：写 Pygame 游戏、团队比赛用的 Flask + cpolar Web UI（<code>host='0.0.0.0'</code>、登录注册、用户专属数据目录）、MBTI 自适应测试脚本与批量添加用户脚本。#728/#753 把引擎规则彻底摸清：<code>main</code> 与 <code>func</code> 内不需要额外缩进或换行，<code>if</code>/<code>for</code> 照常缩进，开头结尾加 <code>#main</code> 标记即可，否则 <code>IndentationError</code> / <code>SyntaxError</code>。 #743 还用 PWOS5 写了个「三 AI 对抗病毒」的赛博危机设定，A/B/C 三板块环接、逻辑/推理/决策模式切换，把真实系统概念延展成世界观。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-09-04</span><span class="ver">自举深坑</span><span class="src">#784 · #785</span></div>
+    <h3>「困扰我整整一小时的设计难题居然被你破解了」</h3>
+    <p>PWOS5 五大功能更新后报 <code>IndentationError</code>，<code>autopep8</code> 修完仍报错。根因不是缩进，而是 <code>DeveloperModeFunctions._create_source_file_in_dir</code> 里 <code>R_PWOS5 = r'''</code> 这个内嵌完整源码的自复制模板<strong>结尾缺了结束三引号</strong>，把后面整段主程序都吞进了字符串。把结束标记放回模板真正结束处，一切恢复。同期整理 <code>IMPORT_MAP</code>（<code>opencv-python</code>→<code>cv2</code>、<code>pyserial</code>→<code>serial</code> 等）与 9 已装 3 未装的库依赖检查。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-09-06 — 09-13</span><span class="ver">ISO · 真机</span><span class="src">#789 · #791 · #794 · #796 · #797 · #799 · #805</span></div>
+    <h3>「自己做的系统，我才 13 岁，基于 linux 改造」</h3>
+    <p>不满足于寄生在别人系统里，开始做能自己开机的 ISO：自定义编译内核 6.6.30（VESA+EFI framebuffer、NVMe/SATA AHCI、e1000/r8169、USB XHCI/EHCI/OHCI + USB Storage、GPU 模块编为 .ko、BIOS+UEFI 双引导），Debian 12 debootstrap 根文件系统 + Python 3.11 + Unifont + fbterm，squashfs + OverlayFS 可写根，最终 525MB ISO。中间是整整一晚的内核地狱：191MB ISO 在 QEMU/WSL 报 <code>Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)</code>，内核 7.0.0-31 配了 <code>initrd.img-6.6.30</code>、<code>root=/dev/ram0</code>、缺 ISO9660/SR/virtio-blk 驱动；#794 一个会话 96.85 万字逐项排错，<code>grub-mkrescue</code> 重打包。 #805 真机交接文档写明「QEMU 里完全跑通，准备上华为 MateBook 14 真机」，同时提前点破最大坑：<code>/init</code> 把 stdin/stdout 硬绑 <code>/dev/ttyS0</code>，而 MateBook 14 没有物理串口，必须改成 <code>/dev/console</code>/tty0 才能真机显示与输入。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-09-16 — 09-27</span><span class="ver">修复 · 交接</span><span class="src">#808 · #812 · #814 · #815 · #816 · #821 · #822 · #832</span></div>
+    <h3>CEO / 执行 AI 分工、十条硬规矩与「一视同仁」</h3>
+    <p>修 Qwen2.5-VL 视觉 GGUF 加载失败（需主模型 + <code>mmproj</code> 视觉投影，按 <code>-m</code> 与 <code>--mmproj</code> 加载）、v4.5 与图像识别重构、清理残留 Emoji 与翻译错误产出 <code>fix_pwos5.py</code> 与自动备份、对比一代与五代并做更新包教学。 #816 用 AI 自主代理分三阶段改造 PWOS5（修隐藏 bug / 新增自测 / 纯命令行最美动画 UI），专门「故意留了一些 bug 看那款 AI 能不能找出并修复」。 #821/#822 写出完整的 CEO/执行 AI 项目交接报告：<strong>改前必须备份、改后必须验、不许自作主张超范围</strong>；A∪C 活代码与 B 区 <code>R_PWOS5=r'''...'''</code> 模板镜像差异 0，禁 Unicode Emoji 改用 <code>[OK][FAIL][WARN]</code>，启动路径零新增、首屏基准 1.26 秒、每步先报告再动手。 #832 给三代与六代打分，定下「三代更像 BIOS 启动、六代更像 EFI 启动」。</p>
     <div class="voice">「用户不写代码，不看每一行，他只看『能不能过、下一步去哪』……改前必须备份，改后必须验，不许自作主张超范围。」<small>#822 交接报告里的工程纪律</small></div>
   </div>
 </div>
 
-<!-- ERA 4 -->
-<div class="era">
-  <div class="era-head"><span class="no">ERA 04</span><h2>七层加密与 A 系统诞生</h2><span class="time">2026.10 — 2026.11</span></div>
-  <p class="era-desc">主线冲到 6i，加密从四层升到七层，内存保护与 Agent 登场；随后把 6i 与 T 融合，重写成全新架构的 A 系统。</p>
+<!-- ERA 04 -->
+<div class="era" id="era04">
+  <div class="era-head"><span class="no">ERA 04</span><h2>六代、红探针与 A 系统诞生</h2><span class="time">2026.10 — 2026.11</span></div>
+  <p class="era-desc">主线冲到 7 万行，Agent 层与工程纪律一起落地；加密从四层升到七层并加内存保护；最后把 6i 与 T 融合，重写出全新架构的 A 系统。</p>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-10-18</span><span class="ver">PWOS6 Agent</span><span class="src">#859 PWOS6 Agent 配置修复</span></div>
+    <div class="meta"><span class="date">2026-10-18</span><span class="ver">PWOS6 Agent</span><span class="src">#859</span></div>
     <h3>「红探针」与拒绝「假绿」</h3>
-    <p>Agent 层收尾时的交接文档把工程纪律写得更硬：不仅要代码能跑，还要有能真正抓出 Bug 的「红探针」，厌恶「假绿」（测试没报错但代码是坏的）和「假红」。这是两年里最像职业工程师的一页。</p>
+    <p>《PWOS6 专属 AI（Agent 层）开发交接文档》把纪律写成了最高优先级：<strong>双区注入</strong>（活区 1..22840 与模板区 <code>R_PWOS6</code> 字符串，必须经真源块 <code>exai_xxx_block.txt</code> + 注入器 <code>exai_xxx_apply.py</code>，严禁直接改最终文件）、<strong>绝对安全隔离</strong>（禁 <code>importlib</code> 执行外部 .py、禁新增出网、出网必过 <code>NetworkFirewall.guard_url</code>）、<strong>门禁 gate1~gate5 与红探针</strong>——不仅要代码能跑，还要有能真正抓出 Bug 的红探针，厌恶「假绿」（测试没报错但代码是坏的）和「假红」（产品没问题但测试脚本写错），绝不允许为了过门禁而修改产品代码。还记下硬件纪律：12 路并发探针把 CPU 榨到 79.6% 致桌面卡死、WSL 崩 <code>0x800705b4</code>，此后一律降级 1~2 路串行「宁可挂机跑一整晚」。</p>
+    <div class="voice">「他不仅要代码能跑，还要有『红探针』证明测试真的能抓出 Bug。」「写代码像抢救室、像造飞机漏一颗螺丝就坠机，法拉利老了还是法拉利。」<small>#859 对开发者习惯的精确归档</small></div>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-10-30 — 10-31</span><span class="ver">PWOS6 / 选型</span><span class="src">#865 · #870 九系统选型指南</span></div>
-    <h3>九系统成型，按运行环境与需求对号入座</h3>
-    <p>系统多到需要一份选型指南：Pico / ESP32 走 E/F，PC 端从 PWOS1 通读源码到 PWOS6 全功能工作台，PWOST 专攻内网通讯与性能监控。每一款的适用场景、已知坑点都被逐条标明。</p>
+    <div class="meta"><span class="date">2026-10-30</span><span class="ver">架构宣言</span><span class="src">#865</span></div>
+    <h3>为什么说它能「颠覆开发者世界」</h3>
+    <p>分层论证把 PWOS 的本质说透：不在于某个功能，而在于它把「软件是什么」解构了——<code>R_PWOS6 = r'''...'''</code> 把完整源码内嵌自身，菜单 15「创建源文件」是从运行中程序重新孵化完整工程，是「自曝式白盒」；<code>integrate_to_current</code>（临时副本→验证→覆盖→自动重启）、<code>apply_special_update_safe</code>（<code># REPLACE_SECTION</code> / <code># INSERT_AFTER</code> 改运行中的 .py）、<code>validate_code_integrity</code> 失败回滚、<code>create_new_system</code> 生成新版本文件，把软件生命周期压缩成「运行时自演化」；<code>developer_mode</code> 则让「开发者」与「用户」成为可切换的状态位。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026-11-24 — 11-25</span><span class="ver">PWOS6i → A</span><span class="src">#880 · #882</span></div>
-    <h3>七层加密 + 内存保护，A 系统浮出水面</h3>
-    <p>6i 把 <code>QuadLayerEncryption</code> 升级为 <code>SevenLayerEncryption</code>（熵源 / 口令 / 设备 / 混合 / 包裹 / 完整性 / 内存），加入 <code>MemoryGuard</code> 禁 core dump、<code>mlock</code> 锁页、反调试告警，扩展中心与 Agent 四阶段到位；同时开始规划 6i 与 T 融合的新架构 A 系统。</p>
+    <div class="meta"><span class="date">2026-10-30</span><span class="ver">交付批</span><span class="src">#866</span></div>
+    <h3>7.28 万行发布批：指纹映射与「不凭空编造」</h3>
+    <p>README 补「包指纹变更」旧→新映射（预学习包 <code>1a09f1ff→cd4b1c11</code>、发布包 <code>642b499a→e9f9cd29</code>），产品指纹不变 <code>b93dd879 / 72,860 行 / 3,419,635 B</code>；如实标注三条未验边界：<code>sys._MEIPASS</code> 分支未在真实 EXE 下实跑、ANSI 92/96/91 三色需真实终端肉眼验证（以文本标签兜底）、gate1 重钉原因（产品代码未为过门改一行，重钉后 147 断言 ALL GREEN），<code>sha256sum -c</code> 全 OK。AI 明确拒绝凭空跑扫描报告：「我当前只有这份报告本身，没有你的项目文件、目录结构或真源块内容，否则就是编造」，先索要清单与门禁判据。</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-10-31</span><span class="ver">九系统</span><span class="src">#870</span></div>
+    <h3>选型总纲、E/F/T 分支史与「它不是天条」</h3>
+    <p>九系统按运行环境与需求对号入座：Pico/ESP32 选 E/F，PC 端 PWOS1（2,743 行/12 类，一天能通读）到 PWOS6（47 类、73,064 行最重，专属 AI 七件套 + tkinter + vosk），PWOST 专攻内网通讯与性能监控。创始人亲自补分支史：第四代才分支出 E 与 T，第六代没改 T 而把 E 改成 F，把 E/F 比作大疆 Neo/Neo2「没有谁更强」，并坦承「当初设 F 确实有点挤牙膏😅」，F 面向对数据敏感的场景、是体积所限非设计缺陷。同期规划下一代 6u：四层升七层、双用户子系统、多线程挂起、语言包按需解压，并对 AI 反复查规格表撂下一句：「我靠，你能不能不要查这张表了……它不是天条，这只是一张给普通人用的表，现在立刻马上。」</p>
+  </div>
+
+  <div class="ev">
+    <div class="meta"><span class="date">2026-11-25</span><span class="ver">V4.35 · 定局已破</span><span class="src">#882</span></div>
+    <h3>两条支线收成一张图，V4.35 的三个超前功能</h3>
+    <p>数字主线 1→2→3→4→5→5i→6→6i，字母分支 E/F/T 横向铺开，最后是 <strong>6i 与 T 融合</strong>重写的 A 系统：114 个类、81,000 多行、AI 成为底座。七层具体是熵源、口令、设备、混合、包裹、数据完整性、内存保护，加入 <code>mlock</code> 锁页、禁 core dump、反调试告警；<code>QuadLayerEncryption</code> 做成 <code>SevenLayerEncryption</code> 的子类，「一套代码两种强度」，老数据不用推倒重来。同期第一次秘密透露第六代 V4.35 的三个超前功能：<strong>AI 多线程 + 上网即 Agent</strong>（测试/安全/信任/正式四阶段，当时处于安全阶段）、<strong>翻译库极致压缩成字符串、按需解压成 JSON</strong>、<strong>直接接管硬件层</strong>；宣传语或由「突破极限，突破自我」改为「<strong>定局已破</strong>」。</p>
   </div>
 </div>
 
-<!-- ERA 5 -->
-<div class="era">
-  <div class="era-head"><span class="no">ERA 05</span><h2>正式化：真机跑通、开源发布</h2><span class="time">2026.12</span></div>
-  <p class="era-desc">从「我自己写的」变成「别人能下载、能 clone、能提 issue 的开源项目」。A 系统完成真机验证，全家桶以 MIT 协议公开。</p>
+<!-- ERA 05 -->
+<div class="era" id="era05">
+  <div class="era-head"><span class="no">ERA 05</span><h2>正式化：真机闭环、开源门面与官网</h2><span class="time">2026.12</span></div>
+  <p class="era-desc">从「我自己写的」变成「别人能下载、能 clone、能提 issue 的开源项目」。A 系统完成手机端与硬件落地，全家桶以 MIT 协议公开。</p>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026.12</span><span class="ver">PWOSA ✅</span><span class="src">正式发布</span></div>
-    <h3>A 系统 81,511 行、114 个类，正式版</h3>
-    <p>四层加密成为七层加密的子类，一套代码两种强度、向下兼容；AI 相关命中 6,700 余处，成为整个系统的底座。使用教程、STD 标准库、简中/繁中/英/日/韩五语言包全部补齐，与其他 11 个系统一视同仁。</p>
+    <div class="meta"><span class="date">2026-12</span><span class="ver">PWOSA ✅</span><span class="ver">81,511 行</span><span class="src">正式发布 · #882</span></div>
+    <h3>A 系统 81,511 行、114 个类，全家桶的集大成</h3>
+    <p>四层加密成为七层加密的子类，向下兼容；AI 相关命中 6,700 余处，成为系统底座。使用教程、STD 标准库、简中/繁中/英/日/韩五语言包全部补齐，与其他 11 个系统一视同仁——新系统再亮眼，老系统的文档与语言包一个不落。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026.12</span><span class="ver">真机闭环</span><span class="src">Termux · 局域网 · GPS</span></div>
-    <h3>手机 Termux 启动、局域网互传、树莓派小车</h3>
-    <p>修复 Termux 缺 PortAudio 导致的依赖检测误报、修复镜像自检无法识别 <code>+</code> 拼接模板、加入 1800 秒自动锁定超时验证；手机与运行端通过局域网主控/被控互传文件并跑通 <code>systems.7z</code> 上传解压。树莓派 5 + Pico + GPS 小车定位、6i + 30 节点 300㎡ 全屋坐标绘图，都是这一阶段落地的真项目。</p>
+    <div class="meta"><span class="date">2026-12</span><span class="ver">真机闭环</span><span class="src">Termux · 局域网 · 树莓派</span></div>
+    <h3>手机 Termux 启动、局域网互传、GPS 小车与全屋热力图</h3>
+    <p>修好 Termux 缺 PortAudio 时的依赖降级（不因缺库直接崩溃）、修好镜像自检无法识别 <code>+</code> 拼接的 <code>R_PWOSA</code> 模板字符串（改递归 AST 收集）、加入 1800 秒自动锁定超时验证；手机与运行端通过局域网主控/被控（HTTP 8765 + <code>X-PWOS-Token</code>）互传文件并跑通 <code>systems.7z</code> 上传解压。真实硬件案例落地：树莓派 5 + Pico + GPS 小车定位、6i + 30 节点 300㎡ 全屋坐标绘图。</p>
   </div>
 
   <div class="ev">
-    <div class="meta"><span class="date">2026.12</span><span class="ver">开源门面</span><span class="src">GitHub · MIT · Release</span></div>
-    <h3>官网源落在 GitHub，首个 Release 与双语 README</h3>
-    <p>45 个文件带 size / MD5 / SHA256 清单，中英双语 README、在线安装器、支付宝打赏入口、MIT 协议、12 个 topics、首个 <code>v4.5-pwosa</code> Release 与 15MB 一键整合包全部就位。</p>
+    <div class="meta"><span class="date">2026-12</span><span class="ver">开源门面</span><span class="src">GitHub · MIT · Pages</span></div>
+    <h3>官网源落在 GitHub，45 文件清单与首个 Release</h3>
+    <p>仓库 <code>github.com/pwos-io/PWOS-Full</code>，MIT 协议、12 个 topics、Discussions、中英双语 README、支付宝打赏入口；45 个文件带 size / MD5 / SHA256 校验清单，融合本地 + 在线更新安装器 v2.0（含中文 URL 编码修复），首个 <code>v4.5-pwosa</code> Release 与 15MB 一键整合包就位；展示页与这份完整编年史上线 GitHub Pages：<code>pwos-io.github.io/PWOS-Full/</code>。</p>
   </div>
 </div>
 
 <!-- growth -->
 <div class="panel">
   <h2>源码规模：一代一代叠上去的</h2>
-  <p class="sub">从 2,743 行到 81,511 行，中间不是线性堆料，而是三次架构重写</p>
+  <p class="sub">从 30 行到 81,511 行，中间不是线性堆料，而是三次架构重写</p>
+  <div class="bar"><span class="name">原点 #022</span><div class="track"><div class="fill" style="width:0.5%"></div></div><span class="val">30</span></div>
   <div class="bar"><span class="name">PWOSE</span><div class="track"><div class="fill" style="width:2.2%"></div></div><span class="val">1,777</span></div>
   <div class="bar"><span class="name">PWOS1</span><div class="track"><div class="fill" style="width:3.4%"></div></div><span class="val">2,743</span></div>
   <div class="bar"><span class="name">PWOSF</span><div class="track"><div class="fill" style="width:4.1%"></div></div><span class="val">3,323</span></div>
@@ -320,22 +432,22 @@ footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;co
   <div class="lines">
     <div class="line">
       <h4>🔐 加密：从明文到七层</h4>
-      <p>1 代明文密码 → 2 代 PBKDF2 加盐 → 3~6 代四层全量加密 → 6i/A 七层 + 内存保护，且四层做成七层的子类保持兼容。</p>
-      <div class="arrow">plaintext → PBKDF2 → QuadLayer → SevenLayer</div>
+      <p>1 代明文密码 → 2 代 PBKDF2 加盐 → 3~6 代四层全量加密 → 6i/A 七层 + 内存保护，且四层做成七层的子类保持兼容；密码越锁越紧，于是补上暗号与提示词，防止主人把自己锁在外面。</p>
+      <div class="arrow">plaintext → PBKDF2 → QuadLayer → SevenLayer + MemoryGuard</div>
     </div>
     <div class="line">
       <h4>🧩 扩展：从固定菜单到脚本生态</h4>
-      <p>固定菜单 → <code>12/1</code> 快速命令 → <code>.pwos</code> 脚本引擎与 STD 标准库 → 扩展中心与 <code>ext</code> 入口，不改主程序即可加功能。</p>
-      <div class="arrow">fixed menu → ScriptEngine → Extension Center</div>
+      <p>固定菜单 → <code>12/1</code> 快速命令 → <code>.pwos</code> 脚本引擎与 C++ 风格 STD 标准库 → 扩展中心与 <code>#import io</code> 硬件抽象层，不改主程序即可加功能、接传感器。</p>
+      <div class="arrow">fixed menu → ScriptEngine + STD → HAL / Extension Center</div>
     </div>
     <div class="line">
       <h4>🤖 AI：从云端插件到系统底座</h4>
-      <p>按需安装云端 API → 本地 GGUF 离线推理 → Agent 四阶段与 AI Portal → A 系统里 AI 命中 6,700 余处，成了架构本身。</p>
+      <p>按需安装云端 API → 本地 GGUF 离线推理与视觉模型 → Agent 四阶段与 AI Portal → A 系统里 AI 命中 6,700 余处，成了架构本身。</p>
       <div class="arrow">Cloud API → Local GGUF → Agent → AI Core</div>
     </div>
     <div class="line">
       <h4>🛰️ 平台：从单文件到真硬件</h4>
-      <p>标准库单文件 → EXE / MSI / ISO → Termux 手机 → 局域网主控被控 → 树莓派 Pico + GPS 与全屋传感网格。</p>
+      <p>30 行单文件、只用标准库 → EXE / ISO → Termux 手机 → 局域网主控被控 → 树莓派 Pico + GPS 与 300㎡ 全屋传感网格。</p>
       <div class="arrow">PC → EXE/ISO → Termux → Raspberry Pi + GPS</div>
     </div>
   </div>
@@ -348,14 +460,22 @@ footer{border-top:1px solid var(--line);padding:36px 0 50px;text-align:center;co
     <div class="rule"><b>不挤牙膏</b><span>每一代必须有一次能被判为「重大升级」的真突破，宁可重写也不堆补丁。</span></div>
     <div class="rule"><b>功能必须真能用</b><span>「如果只是简单输出就不行」，AI 助手、防火墙、快速命令都要端到端跑通才算完成。</span></div>
     <div class="rule"><b>改前备份，改后验</b><span>不接受「假绿」，要有能真抓出问题的红探针，交接文档把已知问题写明白。</span></div>
-    <div class="rule"><b>尽量少依赖</b><span>能靠 Python 标准库做的就不装第三方库，让脚本在手机 Termux 和板卡上也能活。</span></div>
+    <div class="rule"><b>给完整代码，别给暗示</b><span>「要么全给，要么一部分一部分给，别在代码中暗示」，精确到行并附验收标准。</span></div>
+    <div class="rule"><b>尽量少依赖</b><span>能靠 Python 标准库做的就不装第三方库，让脚本在手机 Termux 和板卡上也能优雅降级。</span></div>
     <div class="rule"><b>一视同仁</b><span>新系统再亮眼，老系统的教程、标准库、语言包也一个不落全部补齐。</span></div>
-    <div class="rule"><b>诚实标边界</b><span>安全评级自己评、内存提取的极限如实讲、MSI 未签名与明文凭据的坑直接写进文档。</span></div>
+    <div class="rule"><b>诚实标边界</b><span>安全评级自己评、内存提取的极限如实讲、未实跑的 EXE 分支与明文凭据的坑直接写进文档。</span></div>
+    <div class="rule"><b>规格表不是天条</b><span>给外人看的速查表不能反过来绑住开发，真要突破就得允许推翻自己的表。</span></div>
   </div>
 </div>
 
+<div class="panel">
+  <h2>出处与口径说明</h2>
+  <p class="sub">这份编年史不是回忆录，是可核对的索引</p>
+  <p style="font-size:13.5px;color:var(--sub)">文中每个 <code>#NNN</code> 都对应作者与 AI 历史对话中的第 NNN 条会话（全档共 903 条、4342 万字）。日期以原始会话日期为客观锚点；作者在不同场合自述的年龄与开发时长略有出入（如 #022 的「12 岁、六年级毕业」、#251 的「13 岁、写了三年」、#673 的「2024 春起源」），本编年史把 #022 的 2025-07-09 作为可查的代码起点，把 2024 年春作为口述中的种子，两者并列而不强行合一。部分数字（如系统行数）随版本迭代变动，取发布时的实测值。</p>
+</div>
+
 <footer class="wrap">
-  <div>这两年，从一个 12 岁少年手里的用户管理脚本，走到 12 个系统、81,511 行、MIT 开源。</div>
+  <div>从 30 行 Python、71KB 与一个暗号，走到 12 个系统、81,511 行、MIT 开源。</div>
   <div class="cta">
     <a class="btn btn-main" href="https://github.com/pwos-io/PWOS-Full" target="_blank">去 GitHub 看全部源码 ↗</a>
     <a class="btn btn-ghost" href="index.html">← 返回主页面</a>
