@@ -69,7 +69,8 @@ def _apply(text):
         lang = _current_lang()
     except Exception:
         return text
-    if lang.startswith("zh"):
+    # 英文覆盖表仅服务 en-*；其他语言交给主词库，避免英/中/目标语混排
+    if not lang.startswith("en"):
         return text
     if not _cjk(text):
         return text

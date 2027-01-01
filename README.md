@@ -24,6 +24,7 @@
 
 > 📢 **账号名已更新**：本仓库所属账号已由 `moyixi123-git` 更名为 **`pwos-io`**。旧链接会自动跳转到新地址，访问时请留意新名称。
 > Account renamed: `moyixi123-git` → **`pwos-io`**. Old links redirect automatically.
+> 🆕 **2027 新年版（2027-01-01）**：`PWOSA` 新增三档加密等级（主菜单输入 `enc`：A 级零恢复 / 标准级可恢复 / 无加密保护需大写 `YES`），并修复版本号字典序误判、`OSError` 漏网、多语言混排与菜单冗余标注。[补丁说明](docs/patches/PWOSA-2027-NewYear-补丁说明.md) · [完整 DIFF](docs/patches/PWOSA-2027-NewYear-补丁.diff)
 
 > 🌐 **项目展示页 / Showcase**：https://pwos-io.github.io/PWOS-Full/ （含两年完整编年史）
 
@@ -227,6 +228,8 @@ python3 systems/PWOS6i/PWOS6i.py
 ## 🇺🇸 English Version
 
 > PWOS is an "operating system simulator" educational/hobby project written in Python. It is **not a real operating system**, but a collection of programs that simulate command-line operations — user management, file systems, firewall, script engine, AI assistant, seven-layer encryption, and more.
+
+> 🆕 **2027 New Year Edition (2027-01-01)**: `PWOSA` adds three encryption levels (main menu `enc`: A = zero-recovery, STANDARD = recoverable, NONE = type uppercase `YES`), plus fixes for version string comparison, `OSError` handling, mixed-language UI and menu tags. [Patch notes](docs/patches/PWOSA-2027-NewYear-%E8%A1%A5%E4%B8%81%E8%AF%B4%E6%98%8E.md)
 
 ### Try it in 30 seconds
 

@@ -2,8 +2,8 @@
   "schema": 1,
   "repo": "pwos-io/PWOS-Full",
   "branch": "main",
-  "generated": "2026-12-16T08:54:05Z",
-  "note": "PWOS 在线更新校验清单：files 中的 key 对应仓库 systems/ 下的相对路径，sha256 为内容校验。",
+  "generated": "2027-01-01T00:36:39Z",
+  "note": "PWOS 在线更新校验清单：files 中的 key 对应仓库 systems/ 下的相对路径，sha256 为内容校验。2027-01-01 PWOSA 新年版已同步（三档加密等级、逻辑补丁与多语言修复）。",
   "files": {
     "PWOS3/使用教程.txt": {
       "size": 7423,
@@ -116,19 +116,19 @@
       "sha256": "28a6d213ce00a3fe8863fd49dbc098b2626c2933cbd1f42bbaaf50fb7c45c2e3"
     },
     "PWOSA/i18n_extra.py": {
-      "size": 4801,
-      "md5": "be9c017c23d8496e6c4ffdf56a3aec9a",
-      "sha256": "43e4473f799b8d0731206d34bd69dd44d6734e7358d8387364e20d0d8053740a"
+      "size": 4903,
+      "md5": "01cf7b1794bd626d5ea490df7e7437d9",
+      "sha256": "ab5fc17cea230da8b7b7dfd14152e2962bf382732b2bdc277628e580e1421c5e"
     },
     "PWOSA/使用教程.txt": {
-      "size": 12353,
-      "md5": "7685c641057ad330b6398a09210d0df7",
-      "sha256": "74647e517408f0f04d0bc411a73f3828cd279d835889fd096912256c07c7e733"
+      "size": 12984,
+      "md5": "ba48079bbd7ca1760a8fdcbf50ac1e88",
+      "sha256": "012837b529c257e6a5e49fe3a93ecc32e0f5b470461f32e4ee3f59ad0ff4f0fe"
     },
     "PWOSA/PWOSA.py": {
-      "size": 3840744,
-      "md5": "41d608527af551ddae3bf06c91e05170",
-      "sha256": "ab4c5bb2a2c8b89f1bd8ddc61333e70b34aea8c401ea52f5eea43be014f88d59"
+      "size": 3864982,
+      "md5": "f41a71419659f2a156479c9f990b7a75",
+      "sha256": "f304b41361c06618ae666c6c5552a43e402b3e5893888eb51de84b7f6d298ac5"
     },
     "PWOSA/i18n_extra.json": {
       "size": 267845,

@@ -13890,8 +13890,8 @@ class SmartLibraryManagement:
                 import_name = SmartLibraryManagement._get_import_name(lib_name)
                 __import__(import_name)
                 return True, f"[OK] {lib_name} 已安装"
-            except ImportError:
-                safe_print(f"\n[PKG] EXE模式检测到缺少库: {lib_name}")
+            except (ImportError, OSError) as exc:
+                safe_print(f"\n[PKG] EXE模式检测到缺少库: {lib_name}（{str(exc)[:60]}）")
                 if func_desc:
                     safe_print(f"[EDIT] 功能描述: {func_desc}")
 
@@ -13902,7 +13902,7 @@ class SmartLibraryManagement:
                         try:
                             __import__(import_name)
                             return True, f"[OK] {lib_name} 安装并导入成功"
-                        except ImportError:
+                        except (ImportError, OSError):
                             return False, f"[FAIL] {lib_name} 安装后导入失败"
                     else:
                         return False, f"[FAIL] {lib_name} 安装失败"
@@ -13917,12 +13917,13 @@ class SmartLibraryManagement:
         try:
             __import__(import_name)
             return True, f"[OK] {lib_name} 已安装"
-        except ImportError:
+        except (ImportError, OSError) as exc:
+            _reason = f"（{str(exc)[:60]}）"
             if func_desc:
-                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}")
+                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}{_reason}")
                 safe_print(f"[EDIT] 功能描述: {func_desc}")
             else:
-                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}")
+                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}{_reason}")
 
             while True:
                 choice = input("是否安装此库? (Y/N): ").strip().upper()
@@ -14001,10 +14002,38 @@ class SmartLibraryManagement:
             try:
                 import_name = SmartLibraryManagement._get_import_name(lib_name)
                 return __import__(import_name)
-            except ImportError:
-                safe_print(f"[FAIL] 导入 {lib_name} 失败")
+            except (ImportError, OSError) as exc:
+                safe_print(f"[FAIL] 导入 {lib_name} 失败: {str(exc)[:60]}")
                 return None
         return None
+
+    @staticmethod
+    def _version_tuple(text: str) -> Tuple[Tuple[int, ...], int]:
+        """版本号解析：取主版本数字段 + 预发布/修订阶段，避免字典序误判。"""
+        import re as _re
+        st = str(text).strip()
+        m = _re.match(r'(\d+(?:\.\d+)*)', st)
+        parts = [int(x) for x in (m.group(1) if m else '0').split('.')]
+        while len(parts) > 1 and parts[-1] == 0:
+            parts.pop()
+        low = st.lower()
+        if _re.search(r'(?:^|[\d\.\-_])(?:dev|alpha|beta|a|b|rc)\d*', low):
+            stage = -1
+        elif _re.search(r'(?:^|[\d\.\-_])post\d*', low):
+            stage = 1
+        else:
+            stage = 0
+        return tuple(parts), stage
+
+    @staticmethod
+    def _version_ge(actual: str, minimum: str) -> bool:
+        """数值化版本比较：'10.0.0' >= '4.0.0' 为真，'1.2.3rc1' >= '1.2.3' 为假。"""
+        a, a_stage = SmartLibraryManagement._version_tuple(actual)
+        b, b_stage = SmartLibraryManagement._version_tuple(minimum)
+        width = max(len(a), len(b))
+        a += (0,) * (width - len(a))
+        b += (0,) * (width - len(b))
+        return (a, a_stage) >= (b, b_stage)
 
     @staticmethod
     def check_version(lib_name: str, min_version: str) -> bool:
@@ -14012,8 +14041,8 @@ class SmartLibraryManagement:
             import pkg_resources
             pkg_name = "llama-cpp-python" if lib_name == "llama_cpp" else lib_name
             version = pkg_resources.get_distribution(pkg_name).version
-            return version >= min_version
-        except:
+            return SmartLibraryManagement._version_ge(version, min_version)
+        except Exception:
             # 查不到版本信息，就当版本合适（因为已经能导入了）
             return True
 # ==================== 库管理器 ====================
@@ -14091,7 +14120,11 @@ class LibraryManager:
         safe_print("2. 选择性安装（需要联网）")
         safe_print("3. 离线安装 wheel（" + _color("92", "不联网") + "）")
         safe_print("4. 返回主菜单")
-        choice = input("\n请选择操作(1-4): ").strip()
+        try:
+            choice = input("\n请选择操作(1-4): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            safe_print("\n[取消] 已取消库管理操作")
+            return installed, missing
         if choice == "1":
             if missing:
                 LibraryManager.install_all_missing_libraries(missing)
@@ -14152,16 +14185,7 @@ class LibraryManager:
         if not floor:
             return True
 
-        def _parts(text: str) -> List[int]:
-            out = []
-            for bit in str(text).replace("-", ".").split("."):
-                digits = "".join(ch for ch in bit if ch.isdigit())
-                out.append(int(digits) if digits else 0)
-            return out
-        a, b = _parts(version), _parts(floor)
-        width = max(len(a), len(b))
-        a += [0] * (width - len(a)); b += [0] * (width - len(b))
-        return a >= b
+        return SmartLibraryManagement._version_ge(version, floor)
 
     @staticmethod
     def offline_install_wheel() -> None:
@@ -14173,7 +14197,11 @@ class LibraryManager:
         base = os.path.abspath(get_base_dir())
         safe_print("\n===== 离线 Wheel 安装（不联网） =====")
         safe_print("[TIP] 只接受程序目录内的 .whl；安装命令固定为 pip install --no-index。")
-        raw = input("Wheel 文件路径（回车取消）: ").strip().strip('"')
+        try:
+            raw = input("Wheel 文件路径（回车取消）: ").strip().strip('"')
+        except (EOFError, KeyboardInterrupt):
+            safe_print("\n[取消] 已取消离线安装")
+            return
         if not raw:
             return
         target = os.path.abspath(raw if os.path.isabs(raw) else os.path.join(base, raw))
@@ -15382,6 +15410,7 @@ class UITools:
         ("1", "添加用户"), ("2", "查看所有用户"), ("3", "查找用户"), ("4", "删除用户"),
         ("5", "删除所有用户"), ("6", "修改用户备注"), ("7", "系统信息"), ("8", "查看系统日志"),
         ("9", "数据导入/导出"), ("10", "备份中心"), ("11", "系统更新"), ("12", "密码管理"),
+        ("enc", "加密等级切换"),
         ("13", "防火墙设置"), ("14", "系统优化"), ("15", "AI智能助手"), ("16", "命令行模式"),
         ("17", "库依赖管理"), ("18", "网络功能"), ("19", "用户文件管理"),
         ("ui", "界面设置"),
@@ -15502,6 +15531,8 @@ class UITools:
                 return "exit"
             if selection.lower() == "ext":
                 return "ext"
+            if selection.lower() in ("enc", "加密等级", "加密等级切换"):
+                return "enc"
             if selection.lower() == "a":
                 return "a"
             if selection in raw_aliases:
@@ -16488,6 +16519,219 @@ def _sle_on_password_cancelled() -> bool:
 
 SevenLayerEncryption.on_password_set = staticmethod(_sle_on_password_set)
 SevenLayerEncryption.on_password_cancelled = staticmethod(_sle_on_password_cancelled)
+
+
+class EncryptionLevelManager:
+    """三档加密等级策略：A（最高·零恢复）/ STANDARD（默认·可恢复）/ NONE（无加密保护）。
+
+    只重建密钥文件的槽位策略，不改动已加密的用户数据；切换必须处于已解锁会话，
+    每次切换写入独立状态文件并留安全审计日志。
+    """
+    LEVEL_A = 'A'
+    LEVEL_STANDARD = 'STANDARD'
+    LEVEL_NONE = 'NONE'
+    LEVELS = (LEVEL_A, LEVEL_STANDARD, LEVEL_NONE)
+    LABELS = {
+        LEVEL_A: 'A 级（最高·零恢复：密码与暗号俱忘则永久不可解）',
+        LEVEL_STANDARD: '标准级（默认·可恢复：支持暗号/设备级官方恢复）',
+        LEVEL_NONE: '无加密保护（风险：无需密码，官方可恢复）',
+    }
+    STATE_NAME = 'encryption_level.json'
+
+    @classmethod
+    def _state_path(cls) -> 'Path':
+        return SevenLayerEncryption._key_file_path().parent / cls.STATE_NAME
+
+    @classmethod
+    def load_state(cls) -> dict:
+        try:
+            p = cls._state_path()
+            if p.exists():
+                d = json.loads(p.read_text(encoding='utf-8'))
+                if isinstance(d, dict) and d.get('level') in cls.LEVELS:
+                    if not isinstance(d.get('history'), list):
+                        d['history'] = []
+                    return d
+        except Exception:
+            pass
+        return {'level': cls.LEVEL_STANDARD, 'history': []}
+
+    @classmethod
+    def get_level(cls) -> str:
+        return cls.load_state().get('level', cls.LEVEL_STANDARD)
+
+    @classmethod
+    def describe(cls, level: str = None) -> str:
+        lv = level or cls.get_level()
+        return cls.LABELS.get(lv, cls.LABELS[cls.LEVEL_STANDARD])
+
+    @classmethod
+    def save_state(cls, level: str, action: str = '切换') -> bool:
+        if level not in cls.LEVELS:
+            return False
+        st = cls.load_state()
+        old = st.get('level', cls.LEVEL_STANDARD)
+        hist = st.get('history', [])
+        hist.append({'from': old, 'to': level, 'action': action,
+                     'at': datetime.datetime.now().isoformat()})
+        now = datetime.datetime.now().isoformat()
+        st = {'level': level, 'updated_at': now, 'history': hist[-30:]}
+        try:
+            p = cls._state_path()
+            tmp = p.with_name(p.name + '.tmp')
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(st, f, ensure_ascii=False, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, p)
+            _harden_path(p)
+        except Exception as e:
+            SystemLog.security_log('加密等级切换', '系统', f'状态保存失败: {e}', force=True)
+            return False
+        try:
+            SystemLog.security_log('加密等级切换', '用户', f'{old} -> {level}（{action}）', force=True)
+        except Exception:
+            pass
+        return True
+
+    @classmethod
+    def apply_level(cls, level: str) -> bool:
+        """应用槽位策略；返回 False 时保证密钥文件未被改动。"""
+        if level not in cls.LEVELS:
+            return False
+        if not SevenLayerEncryption.is_unlocked():
+            safe_print('[FAIL] 数据密钥处于锁定状态，请先解锁后再切换加密等级')
+            return False
+        header, fmt = SevenLayerEncryption._load_key_file()
+        if fmt != 'v2' or not isinstance(header, dict):
+            safe_print('[FAIL] 密钥文件不可用，无法切换加密等级')
+            return False
+        dek = SevenLayerEncryption.get_dek()
+        slots = dict(header.get('slots') or {})
+        machine_ok = bool(SevenLayerEncryption.get_machine_binding_status()
+                          and SevenLayerEncryption.get_machine_unique_id() is not None)
+        new_slots = dict(slots)
+
+        if level == cls.LEVEL_A:
+            # 零恢复：仅口令槽/用户自设暗号槽，移除机器自动解锁槽（官方也无后门）
+            if 'password' not in slots and 'recovery' not in slots:
+                safe_print('[WARN] A 级需要先设置系统密码或暗号，否则将无任何解锁凭据')
+                return False
+            new_slots.pop('machine', None)
+        elif level == cls.LEVEL_STANDARD:
+            # 默认档：恢复设备级槽，使官方/设备级恢复路径可用
+            if machine_ok and 'machine' not in new_slots:
+                new_slots['machine'] = SevenLayerEncryption._build_slot(dek, None, include_machine=True)
+            if 'password' not in slots and 'recovery' not in slots and not machine_ok:
+                safe_print('[FAIL] 机器指纹不可用且未设置密码，无法进入标准级')
+                return False
+        elif level == cls.LEVEL_NONE:
+            # 无加密保护：放弃口令与暗号，仅保留设备级包裹（本机直接解锁）
+            if not machine_ok:
+                safe_print('[FAIL] 机器指纹不可用，无法降级为无保护模式')
+                return False
+            new_slots = {'machine': SevenLayerEncryption._build_slot(dek, None, include_machine=True)}
+
+        header['slots'] = new_slots
+        header['encryption_level'] = level
+        header['machine_bound'] = bool('machine' in new_slots)
+        header.pop('needs_rewrap', None)
+        header.pop('needs_password_wrap', None)
+        integ_key = hashlib.sha256(b'PWOSA-INTEG|' + dek).digest()
+        try:
+            if not SevenLayerEncryption._save_key_file(header, integ_key):
+                return False
+        except Exception as e:
+            SystemLog.security_log('加密等级切换', '系统', f'密钥文件写入失败: {e}', force=True)
+            return False
+        SevenLayerEncryption._active_slot = ('password' if 'password' in new_slots
+                                             else ('recovery' if 'recovery' in new_slots else 'machine'))
+        if level == cls.LEVEL_NONE:
+            DataManagement.save_secure_passwords([])
+            DataManagement.save_secret_question(None)
+            DataManagement.save_temp_keys([])
+        return cls.save_state(level, '槽位策略更新')
+
+    @staticmethod
+    def menu() -> None:
+        """加密等级切换菜单（主菜单输入 enc 进入）。"""
+        while True:
+            cur = EncryptionLevelManager.get_level()
+            safe_print('\n' + '=' * 60)
+            safe_print('            加密等级切换')
+            safe_print('=' * 60)
+            safe_print('当前等级: ' + EncryptionLevelManager.describe(cur))
+            safe_print('-' * 60)
+            safe_print('1. A 级（最高）  - 仅密码/暗号可解；两者皆忘永久无法解锁，官方也无法恢复')
+            safe_print('2. 标准级（默认）- 保留暗号与设备级恢复通道，防护略低于 A 级')
+            safe_print('3. 无加密保护    - 风险操作，需手打大写 YES 确认，官方手段可恢复')
+            safe_print('4. 查看切换记录')
+            safe_print('0. 返回')
+            safe_print('=' * 60)
+            try:
+                choice = input('请选择(0-4): ').strip()
+            except (EOFError, KeyboardInterrupt):
+                safe_print('\n[取消] 已退出加密等级切换')
+                return
+            if choice == '0':
+                return
+            if choice == '4':
+                hist = EncryptionLevelManager.load_state().get('history', [])
+                if not hist:
+                    safe_print('[NOTE] 暂无切换记录')
+                else:
+                    for item in hist[-10:]:
+                        safe_print('  %s  %s -> %s' % (item.get('at', '?'),
+                                                      item.get('from', '?'), item.get('to', '?')))
+                try:
+                    input('\n按回车继续...')
+                except (EOFError, KeyboardInterrupt):
+                    pass
+                continue
+            target = {'1': EncryptionLevelManager.LEVEL_A,
+                      '2': EncryptionLevelManager.LEVEL_STANDARD,
+                      '3': EncryptionLevelManager.LEVEL_NONE}.get(choice)
+            if target is None:
+                safe_print('[FAIL] 无效选择')
+                continue
+            if target == cur:
+                safe_print('[NOTE] 当前已是该等级，无需切换')
+                continue
+            # 从 A 级降档需二次验证，防止降档绕过最高保护
+            if cur == EncryptionLevelManager.LEVEL_A:
+                safe_print('[WARN] 从 A 级降档需重新验证当前密码或暗号')
+                try:
+                    if not UITools.password_verification(context='reauth'):
+                        safe_print('[FAIL] 身份验证失败，已取消降档')
+                        continue
+                except Exception:
+                    safe_print('[FAIL] 身份验证异常，已取消降档')
+                    continue
+            if target == EncryptionLevelManager.LEVEL_A:
+                safe_print('\n[WARN] A 级为最高密级：密码与暗号都忘记后，任何人都无法恢复数据，包括官方！')
+                try:
+                    ok = input('已牢记密码/暗号并确认切换？(Y/N): ').strip().upper() == 'Y'
+                except (EOFError, KeyboardInterrupt):
+                    ok = False
+                if not ok:
+                    safe_print('[CANCEL] 已取消等级切换')
+                    continue
+            elif target == EncryptionLevelManager.LEVEL_NONE:
+                safe_print('\n[WARN] 无加密保护意味着任何能访问本机的人都能直接进入系统！')
+                try:
+                    ok = input('请手动输入大写 YES 确认（区分大小写）: ').strip() == 'YES'
+                except (EOFError, KeyboardInterrupt):
+                    ok = False
+                if not ok:
+                    safe_print('[CANCEL] 未输入大写 YES，已取消等级切换')
+                    continue
+            if EncryptionLevelManager.apply_level(target):
+                safe_print('[OK] 加密等级已切换为：' + EncryptionLevelManager.describe(target))
+                safe_print('[NOTE] 数据文件无需重新加密，下次启动按新等级校验')
+                if target == EncryptionLevelManager.LEVEL_NONE:
+                    safe_print('[WARN] 系统密码与暗号已同步清除')
+            else:
+                safe_print('[FAIL] 加密等级切换失败，原等级保持不变')
 
 
 # ---------- 加密层自动化自检（发版必跑完整版；启动时跑毫秒级快速子集） ----------
@@ -19094,6 +19338,7 @@ class PasswordManagement:
     def change_password() -> bool:
         """修改密码（支持暗号设置）"""
         safe_print("\n===== 密码管理 =====")
+        safe_print("[TIP] 加密等级（A 最高 / 标准 / 无加密）可在主菜单输入 enc 切换")
 
         current_passwords = DataManagement.load_secure_passwords()
 
@@ -23093,7 +23338,7 @@ def _ext_tr(_text):
         _lang = str(get_current_language()).lower()
     except Exception:
         return _text
-    if _lang.startswith('zh'):
+    if not _lang.startswith('en'):
         return _text
     for _k, _rx in _EXT_KEY_RX.items():
         _m = _rx.fullmatch(_text)
@@ -40843,8 +41088,8 @@ class SmartLibraryManagement:
                 import_name = SmartLibraryManagement._get_import_name(lib_name)
                 __import__(import_name)
                 return True, f"[OK] {lib_name} 已安装"
-            except ImportError:
-                safe_print(f"\n[PKG] EXE模式检测到缺少库: {lib_name}")
+            except (ImportError, OSError) as exc:
+                safe_print(f"\n[PKG] EXE模式检测到缺少库: {lib_name}（{str(exc)[:60]}）")
                 if func_desc:
                     safe_print(f"[EDIT] 功能描述: {func_desc}")
 
@@ -40855,7 +41100,7 @@ class SmartLibraryManagement:
                         try:
                             __import__(import_name)
                             return True, f"[OK] {lib_name} 安装并导入成功"
-                        except ImportError:
+                        except (ImportError, OSError):
                             return False, f"[FAIL] {lib_name} 安装后导入失败"
                     else:
                         return False, f"[FAIL] {lib_name} 安装失败"
@@ -40870,12 +41115,13 @@ class SmartLibraryManagement:
         try:
             __import__(import_name)
             return True, f"[OK] {lib_name} 已安装"
-        except ImportError:
+        except (ImportError, OSError) as exc:
+            _reason = f"（{str(exc)[:60]}）"
             if func_desc:
-                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}")
+                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}{_reason}")
                 safe_print(f"[EDIT] 功能描述: {func_desc}")
             else:
-                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}")
+                safe_print(f"\n[WARN]  检测到未安装库: {lib_name}{_reason}")
 
             while True:
                 choice = input("是否安装此库? (Y/N): ").strip().upper()
@@ -40954,10 +41200,38 @@ class SmartLibraryManagement:
             try:
                 import_name = SmartLibraryManagement._get_import_name(lib_name)
                 return __import__(import_name)
-            except ImportError:
-                safe_print(f"[FAIL] 导入 {lib_name} 失败")
+            except (ImportError, OSError) as exc:
+                safe_print(f"[FAIL] 导入 {lib_name} 失败: {str(exc)[:60]}")
                 return None
         return None
+
+    @staticmethod
+    def _version_tuple(text: str) -> Tuple[Tuple[int, ...], int]:
+        """版本号解析：取主版本数字段 + 预发布/修订阶段，避免字典序误判。"""
+        import re as _re
+        st = str(text).strip()
+        m = _re.match(r'(\d+(?:\.\d+)*)', st)
+        parts = [int(x) for x in (m.group(1) if m else '0').split('.')]
+        while len(parts) > 1 and parts[-1] == 0:
+            parts.pop()
+        low = st.lower()
+        if _re.search(r'(?:^|[\d\.\-_])(?:dev|alpha|beta|a|b|rc)\d*', low):
+            stage = -1
+        elif _re.search(r'(?:^|[\d\.\-_])post\d*', low):
+            stage = 1
+        else:
+            stage = 0
+        return tuple(parts), stage
+
+    @staticmethod
+    def _version_ge(actual: str, minimum: str) -> bool:
+        """数值化版本比较：'10.0.0' >= '4.0.0' 为真，'1.2.3rc1' >= '1.2.3' 为假。"""
+        a, a_stage = SmartLibraryManagement._version_tuple(actual)
+        b, b_stage = SmartLibraryManagement._version_tuple(minimum)
+        width = max(len(a), len(b))
+        a += (0,) * (width - len(a))
+        b += (0,) * (width - len(b))
+        return (a, a_stage) >= (b, b_stage)
 
     @staticmethod
     def check_version(lib_name: str, min_version: str) -> bool:
@@ -40965,8 +41239,8 @@ class SmartLibraryManagement:
             import pkg_resources
             pkg_name = "llama-cpp-python" if lib_name == "llama_cpp" else lib_name
             version = pkg_resources.get_distribution(pkg_name).version
-            return version >= min_version
-        except:
+            return SmartLibraryManagement._version_ge(version, min_version)
+        except Exception:
             # 查不到版本信息，就当版本合适（因为已经能导入了）
             return True
 # ==================== 库管理器 ====================
@@ -41044,7 +41318,11 @@ class LibraryManager:
         safe_print("2. 选择性安装（需要联网）")
         safe_print("3. 离线安装 wheel（" + _color("92", "不联网") + "）")
         safe_print("4. 返回主菜单")
-        choice = input("\n请选择操作(1-4): ").strip()
+        try:
+            choice = input("\n请选择操作(1-4): ").strip()
+        except (EOFError, KeyboardInterrupt):
+            safe_print("\n[取消] 已取消库管理操作")
+            return installed, missing
         if choice == "1":
             if missing:
                 LibraryManager.install_all_missing_libraries(missing)
@@ -41105,16 +41383,7 @@ class LibraryManager:
         if not floor:
             return True
 
-        def _parts(text: str) -> List[int]:
-            out = []
-            for bit in str(text).replace("-", ".").split("."):
-                digits = "".join(ch for ch in bit if ch.isdigit())
-                out.append(int(digits) if digits else 0)
-            return out
-        a, b = _parts(version), _parts(floor)
-        width = max(len(a), len(b))
-        a += [0] * (width - len(a)); b += [0] * (width - len(b))
-        return a >= b
+        return SmartLibraryManagement._version_ge(version, floor)
 
     @staticmethod
     def offline_install_wheel() -> None:
@@ -41126,7 +41395,11 @@ class LibraryManager:
         base = os.path.abspath(get_base_dir())
         safe_print("\n===== 离线 Wheel 安装（不联网） =====")
         safe_print("[TIP] 只接受程序目录内的 .whl；安装命令固定为 pip install --no-index。")
-        raw = input("Wheel 文件路径（回车取消）: ").strip().strip('"')
+        try:
+            raw = input("Wheel 文件路径（回车取消）: ").strip().strip('"')
+        except (EOFError, KeyboardInterrupt):
+            safe_print("\n[取消] 已取消离线安装")
+            return
         if not raw:
             return
         target = os.path.abspath(raw if os.path.isabs(raw) else os.path.join(base, raw))
@@ -42335,6 +42608,7 @@ class UITools:
         ("1", "添加用户"), ("2", "查看所有用户"), ("3", "查找用户"), ("4", "删除用户"),
         ("5", "删除所有用户"), ("6", "修改用户备注"), ("7", "系统信息"), ("8", "查看系统日志"),
         ("9", "数据导入/导出"), ("10", "备份中心"), ("11", "系统更新"), ("12", "密码管理"),
+        ("enc", "加密等级切换"),
         ("13", "防火墙设置"), ("14", "系统优化"), ("15", "AI智能助手"), ("16", "命令行模式"),
         ("17", "库依赖管理"), ("18", "网络功能"), ("19", "用户文件管理"),
         ("ui", "界面设置"),
@@ -42455,6 +42729,8 @@ class UITools:
                 return "exit"
             if selection.lower() == "ext":
                 return "ext"
+            if selection.lower() in ("enc", "加密等级", "加密等级切换"):
+                return "enc"
             if selection.lower() == "a":
                 return "a"
             if selection in raw_aliases:
@@ -43441,6 +43717,219 @@ def _sle_on_password_cancelled() -> bool:
 
 SevenLayerEncryption.on_password_set = staticmethod(_sle_on_password_set)
 SevenLayerEncryption.on_password_cancelled = staticmethod(_sle_on_password_cancelled)
+
+
+class EncryptionLevelManager:
+    """三档加密等级策略：A（最高·零恢复）/ STANDARD（默认·可恢复）/ NONE（无加密保护）。
+
+    只重建密钥文件的槽位策略，不改动已加密的用户数据；切换必须处于已解锁会话，
+    每次切换写入独立状态文件并留安全审计日志。
+    """
+    LEVEL_A = 'A'
+    LEVEL_STANDARD = 'STANDARD'
+    LEVEL_NONE = 'NONE'
+    LEVELS = (LEVEL_A, LEVEL_STANDARD, LEVEL_NONE)
+    LABELS = {
+        LEVEL_A: 'A 级（最高·零恢复：密码与暗号俱忘则永久不可解）',
+        LEVEL_STANDARD: '标准级（默认·可恢复：支持暗号/设备级官方恢复）',
+        LEVEL_NONE: '无加密保护（风险：无需密码，官方可恢复）',
+    }
+    STATE_NAME = 'encryption_level.json'
+
+    @classmethod
+    def _state_path(cls) -> 'Path':
+        return SevenLayerEncryption._key_file_path().parent / cls.STATE_NAME
+
+    @classmethod
+    def load_state(cls) -> dict:
+        try:
+            p = cls._state_path()
+            if p.exists():
+                d = json.loads(p.read_text(encoding='utf-8'))
+                if isinstance(d, dict) and d.get('level') in cls.LEVELS:
+                    if not isinstance(d.get('history'), list):
+                        d['history'] = []
+                    return d
+        except Exception:
+            pass
+        return {'level': cls.LEVEL_STANDARD, 'history': []}
+
+    @classmethod
+    def get_level(cls) -> str:
+        return cls.load_state().get('level', cls.LEVEL_STANDARD)
+
+    @classmethod
+    def describe(cls, level: str = None) -> str:
+        lv = level or cls.get_level()
+        return cls.LABELS.get(lv, cls.LABELS[cls.LEVEL_STANDARD])
+
+    @classmethod
+    def save_state(cls, level: str, action: str = '切换') -> bool:
+        if level not in cls.LEVELS:
+            return False
+        st = cls.load_state()
+        old = st.get('level', cls.LEVEL_STANDARD)
+        hist = st.get('history', [])
+        hist.append({'from': old, 'to': level, 'action': action,
+                     'at': datetime.datetime.now().isoformat()})
+        now = datetime.datetime.now().isoformat()
+        st = {'level': level, 'updated_at': now, 'history': hist[-30:]}
+        try:
+            p = cls._state_path()
+            tmp = p.with_name(p.name + '.tmp')
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(st, f, ensure_ascii=False, indent=2)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, p)
+            _harden_path(p)
+        except Exception as e:
+            SystemLog.security_log('加密等级切换', '系统', f'状态保存失败: {e}', force=True)
+            return False
+        try:
+            SystemLog.security_log('加密等级切换', '用户', f'{old} -> {level}（{action}）', force=True)
+        except Exception:
+            pass
+        return True
+
+    @classmethod
+    def apply_level(cls, level: str) -> bool:
+        """应用槽位策略；返回 False 时保证密钥文件未被改动。"""
+        if level not in cls.LEVELS:
+            return False
+        if not SevenLayerEncryption.is_unlocked():
+            safe_print('[FAIL] 数据密钥处于锁定状态，请先解锁后再切换加密等级')
+            return False
+        header, fmt = SevenLayerEncryption._load_key_file()
+        if fmt != 'v2' or not isinstance(header, dict):
+            safe_print('[FAIL] 密钥文件不可用，无法切换加密等级')
+            return False
+        dek = SevenLayerEncryption.get_dek()
+        slots = dict(header.get('slots') or {})
+        machine_ok = bool(SevenLayerEncryption.get_machine_binding_status()
+                          and SevenLayerEncryption.get_machine_unique_id() is not None)
+        new_slots = dict(slots)
+
+        if level == cls.LEVEL_A:
+            # 零恢复：仅口令槽/用户自设暗号槽，移除机器自动解锁槽（官方也无后门）
+            if 'password' not in slots and 'recovery' not in slots:
+                safe_print('[WARN] A 级需要先设置系统密码或暗号，否则将无任何解锁凭据')
+                return False
+            new_slots.pop('machine', None)
+        elif level == cls.LEVEL_STANDARD:
+            # 默认档：恢复设备级槽，使官方/设备级恢复路径可用
+            if machine_ok and 'machine' not in new_slots:
+                new_slots['machine'] = SevenLayerEncryption._build_slot(dek, None, include_machine=True)
+            if 'password' not in slots and 'recovery' not in slots and not machine_ok:
+                safe_print('[FAIL] 机器指纹不可用且未设置密码，无法进入标准级')
+                return False
+        elif level == cls.LEVEL_NONE:
+            # 无加密保护：放弃口令与暗号，仅保留设备级包裹（本机直接解锁）
+            if not machine_ok:
+                safe_print('[FAIL] 机器指纹不可用，无法降级为无保护模式')
+                return False
+            new_slots = {'machine': SevenLayerEncryption._build_slot(dek, None, include_machine=True)}
+
+        header['slots'] = new_slots
+        header['encryption_level'] = level
+        header['machine_bound'] = bool('machine' in new_slots)
+        header.pop('needs_rewrap', None)
+        header.pop('needs_password_wrap', None)
+        integ_key = hashlib.sha256(b'PWOSA-INTEG|' + dek).digest()
+        try:
+            if not SevenLayerEncryption._save_key_file(header, integ_key):
+                return False
+        except Exception as e:
+            SystemLog.security_log('加密等级切换', '系统', f'密钥文件写入失败: {e}', force=True)
+            return False
+        SevenLayerEncryption._active_slot = ('password' if 'password' in new_slots
+                                             else ('recovery' if 'recovery' in new_slots else 'machine'))
+        if level == cls.LEVEL_NONE:
+            DataManagement.save_secure_passwords([])
+            DataManagement.save_secret_question(None)
+            DataManagement.save_temp_keys([])
+        return cls.save_state(level, '槽位策略更新')
+
+    @staticmethod
+    def menu() -> None:
+        """加密等级切换菜单（主菜单输入 enc 进入）。"""
+        while True:
+            cur = EncryptionLevelManager.get_level()
+            safe_print('\n' + '=' * 60)
+            safe_print('            加密等级切换')
+            safe_print('=' * 60)
+            safe_print('当前等级: ' + EncryptionLevelManager.describe(cur))
+            safe_print('-' * 60)
+            safe_print('1. A 级（最高）  - 仅密码/暗号可解；两者皆忘永久无法解锁，官方也无法恢复')
+            safe_print('2. 标准级（默认）- 保留暗号与设备级恢复通道，防护略低于 A 级')
+            safe_print('3. 无加密保护    - 风险操作，需手打大写 YES 确认，官方手段可恢复')
+            safe_print('4. 查看切换记录')
+            safe_print('0. 返回')
+            safe_print('=' * 60)
+            try:
+                choice = input('请选择(0-4): ').strip()
+            except (EOFError, KeyboardInterrupt):
+                safe_print('\n[取消] 已退出加密等级切换')
+                return
+            if choice == '0':
+                return
+            if choice == '4':
+                hist = EncryptionLevelManager.load_state().get('history', [])
+                if not hist:
+                    safe_print('[NOTE] 暂无切换记录')
+                else:
+                    for item in hist[-10:]:
+                        safe_print('  %s  %s -> %s' % (item.get('at', '?'),
+                                                      item.get('from', '?'), item.get('to', '?')))
+                try:
+                    input('\n按回车继续...')
+                except (EOFError, KeyboardInterrupt):
+                    pass
+                continue
+            target = {'1': EncryptionLevelManager.LEVEL_A,
+                      '2': EncryptionLevelManager.LEVEL_STANDARD,
+                      '3': EncryptionLevelManager.LEVEL_NONE}.get(choice)
+            if target is None:
+                safe_print('[FAIL] 无效选择')
+                continue
+            if target == cur:
+                safe_print('[NOTE] 当前已是该等级，无需切换')
+                continue
+            # 从 A 级降档需二次验证，防止降档绕过最高保护
+            if cur == EncryptionLevelManager.LEVEL_A:
+                safe_print('[WARN] 从 A 级降档需重新验证当前密码或暗号')
+                try:
+                    if not UITools.password_verification(context='reauth'):
+                        safe_print('[FAIL] 身份验证失败，已取消降档')
+                        continue
+                except Exception:
+                    safe_print('[FAIL] 身份验证异常，已取消降档')
+                    continue
+            if target == EncryptionLevelManager.LEVEL_A:
+                safe_print('\n[WARN] A 级为最高密级：密码与暗号都忘记后，任何人都无法恢复数据，包括官方！')
+                try:
+                    ok = input('已牢记密码/暗号并确认切换？(Y/N): ').strip().upper() == 'Y'
+                except (EOFError, KeyboardInterrupt):
+                    ok = False
+                if not ok:
+                    safe_print('[CANCEL] 已取消等级切换')
+                    continue
+            elif target == EncryptionLevelManager.LEVEL_NONE:
+                safe_print('\n[WARN] 无加密保护意味着任何能访问本机的人都能直接进入系统！')
+                try:
+                    ok = input('请手动输入大写 YES 确认（区分大小写）: ').strip() == 'YES'
+                except (EOFError, KeyboardInterrupt):
+                    ok = False
+                if not ok:
+                    safe_print('[CANCEL] 未输入大写 YES，已取消等级切换')
+                    continue
+            if EncryptionLevelManager.apply_level(target):
+                safe_print('[OK] 加密等级已切换为：' + EncryptionLevelManager.describe(target))
+                safe_print('[NOTE] 数据文件无需重新加密，下次启动按新等级校验')
+                if target == EncryptionLevelManager.LEVEL_NONE:
+                    safe_print('[WARN] 系统密码与暗号已同步清除')
+            else:
+                safe_print('[FAIL] 加密等级切换失败，原等级保持不变')
 
 
 # ---------- 加密层自动化自检（发版必跑完整版；启动时跑毫秒级快速子集） ----------
@@ -46047,6 +46536,7 @@ class PasswordManagement:
     def change_password() -> bool:
         """修改密码（支持暗号设置）"""
         safe_print("\n===== 密码管理 =====")
+        safe_print("[TIP] 加密等级（A 最高 / 标准 / 无加密）可在主菜单输入 enc 切换")
 
         current_passwords = DataManagement.load_secure_passwords()
 
@@ -50046,7 +50536,7 @@ def _ext_tr(_text):
         _lang = str(get_current_language()).lower()
     except Exception:
         return _text
-    if _lang.startswith('zh'):
+    if not _lang.startswith('en'):
         return _text
     for _k, _rx in _EXT_KEY_RX.items():
         _m = _rx.fullmatch(_text)
@@ -63849,7 +64339,7 @@ class AIAssistant:
         import_name = SmartLibraryManagement._get_import_name(lib_name)
         try:
             return __import__(import_name)
-        except ImportError:
+        except (ImportError, OSError):
             pass
         if getattr(sys, "frozen", False):
             safe_print(_tr("[FAIL] EXE 模式不能自动安装 {0}，请在打包环境先 pip install {0}，或改用 PWOSA.py 运行", lib_name))
@@ -63864,7 +64354,7 @@ class AIAssistant:
                 if SmartLibraryManagement.install_library(lib_name):
                     try:
                         return __import__(import_name)
-                    except ImportError:
+                    except (ImportError, OSError):
                         safe_print(_tr("[FAIL] {0} 安装后仍导入失败", lib_name))
                 return None
             if choice == "2":
@@ -67109,6 +67599,8 @@ def enhanced_main_program() -> None:
             SafeBootManager.safe_call(UITools.ui_settings_menu, "UITools.ui_settings_menu")
         elif selection == "ext":
             SafeBootManager.safe_call(SystemExpansion.main_menu, "SystemExpansion.main_menu")
+        elif selection == "enc":
+            SafeBootManager.safe_call(EncryptionLevelManager.menu, "EncryptionLevelManager.menu")
         elif selection == "a":
             SafeBootManager.safe_call(PWOSAExtensions.main_menu, "PWOSAExtensions.main_menu")
         elif selection == "dev" and developer_mode:
@@ -67210,7 +67702,7 @@ def _a_t(zh: str, en: str) -> str:
         lang = str(get_current_language()).lower()
     except Exception:
         lang = "zh-cn"
-    return zh if lang.startswith("zh") else en
+    return en if lang.startswith("en") else zh
 
 
 class A_ChatMessage:
@@ -67662,13 +68154,13 @@ class PWOSAExtensions:
             safe_print("\n" + "=" * 62)
             safe_print(_a_t("             PWOSA 联合中心", "             PWOSA Unified Center"))
             safe_print("=" * 62)
-            safe_print(_a_t("1. 统一驾驶舱（A + 6i + T）", "1. Unified cockpit (A + 6i + T)"))
-            safe_print(_a_t("2. 内网通讯（T 能力）", "2. LAN chat (T feature)"))
-            safe_print(_a_t("3. 性能监控（T 能力）", "3. Performance monitor (T feature)"))
-            safe_print(_a_t("4. 一键健康体检（新）", "4. One-click health check (new)"))
-            safe_print(_a_t("5. 数据快照与校验（新）", "5. Data snapshot and verify (new)"))
-            safe_print(_a_t("6. 翻译审计（新）", "6. Translation audit (new)"))
-            safe_print(_a_t("7. 发布清单/哈希助手（新）", "7. Release manifest / hash helper (new)"))
+            safe_print(_a_t("1. 统一驾驶舱", "1. Unified cockpit"))
+            safe_print(_a_t("2. 内网通讯", "2. LAN chat"))
+            safe_print(_a_t("3. 性能监控", "3. Performance monitor"))
+            safe_print(_a_t("4. 一键健康体检", "4. One-click health check"))
+            safe_print(_a_t("5. 数据快照与校验", "5. Data snapshot and verify"))
+            safe_print(_a_t("6. 翻译审计", "6. Translation audit"))
+            safe_print(_a_t("7. 发布清单/哈希助手", "7. Release manifest / hash helper"))
             safe_print(_a_t("8. 返回主菜单", "8. Back to main menu"))
             choice = input(_a_t("请选择(1-8): ", "Select (1-8): ")).strip()
             if choice == "1":
@@ -77673,7 +78165,7 @@ class AIAssistant:
         import_name = SmartLibraryManagement._get_import_name(lib_name)
         try:
             return __import__(import_name)
-        except ImportError:
+        except (ImportError, OSError):
             pass
         if getattr(sys, "frozen", False):
             safe_print(_tr("[FAIL] EXE 模式不能自动安装 {0}，请在打包环境先 pip install {0}，或改用 PWOSA.py 运行", lib_name))
@@ -77688,7 +78180,7 @@ class AIAssistant:
                 if SmartLibraryManagement.install_library(lib_name):
                     try:
                         return __import__(import_name)
-                    except ImportError:
+                    except (ImportError, OSError):
                         safe_print(_tr("[FAIL] {0} 安装后仍导入失败", lib_name))
                 return None
             if choice == "2":
@@ -80933,6 +81425,8 @@ def enhanced_main_program() -> None:
             SafeBootManager.safe_call(UITools.ui_settings_menu, "UITools.ui_settings_menu")
         elif selection == "ext":
             SafeBootManager.safe_call(SystemExpansion.main_menu, "SystemExpansion.main_menu")
+        elif selection == "enc":
+            SafeBootManager.safe_call(EncryptionLevelManager.menu, "EncryptionLevelManager.menu")
         elif selection == "a":
             SafeBootManager.safe_call(PWOSAExtensions.main_menu, "PWOSAExtensions.main_menu")
         elif selection == "dev" and developer_mode:
@@ -81034,7 +81528,7 @@ def _a_t(zh: str, en: str) -> str:
         lang = str(get_current_language()).lower()
     except Exception:
         lang = "zh-cn"
-    return zh if lang.startswith("zh") else en
+    return en if lang.startswith("en") else zh
 
 
 class A_ChatMessage:
@@ -81486,13 +81980,13 @@ class PWOSAExtensions:
             safe_print("\n" + "=" * 62)
             safe_print(_a_t("             PWOSA 联合中心", "             PWOSA Unified Center"))
             safe_print("=" * 62)
-            safe_print(_a_t("1. 统一驾驶舱（A + 6i + T）", "1. Unified cockpit (A + 6i + T)"))
-            safe_print(_a_t("2. 内网通讯（T 能力）", "2. LAN chat (T feature)"))
-            safe_print(_a_t("3. 性能监控（T 能力）", "3. Performance monitor (T feature)"))
-            safe_print(_a_t("4. 一键健康体检（新）", "4. One-click health check (new)"))
-            safe_print(_a_t("5. 数据快照与校验（新）", "5. Data snapshot and verify (new)"))
-            safe_print(_a_t("6. 翻译审计（新）", "6. Translation audit (new)"))
-            safe_print(_a_t("7. 发布清单/哈希助手（新）", "7. Release manifest / hash helper (new)"))
+            safe_print(_a_t("1. 统一驾驶舱", "1. Unified cockpit"))
+            safe_print(_a_t("2. 内网通讯", "2. LAN chat"))
+            safe_print(_a_t("3. 性能监控", "3. Performance monitor"))
+            safe_print(_a_t("4. 一键健康体检", "4. One-click health check"))
+            safe_print(_a_t("5. 数据快照与校验", "5. Data snapshot and verify"))
+            safe_print(_a_t("6. 翻译审计", "6. Translation audit"))
+            safe_print(_a_t("7. 发布清单/哈希助手", "7. Release manifest / hash helper"))
             safe_print(_a_t("8. 返回主菜单", "8. Back to main menu"))
             choice = input(_a_t("请选择(1-8): ", "Select (1-8): ")).strip()
             if choice == "1":
